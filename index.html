@@ -258,6 +258,7 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 
 @media (max-width:760px){
   /* La app ocupa exactamente la pantalla: el piano roll se queda con todo el alto libre */
+  html{height:var(--appH, 100%); overflow:hidden}
   body{padding-block:var(--s2) 0; padding-inline:env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); overflow:hidden}
   #app{min-height:0; height:100%; gap:var(--s2); overflow:hidden; overflow:clip}
   .work{display:flex; flex-direction:column; flex:1; min-height:0}
@@ -521,7 +522,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 16 · Tchaikovsky 2 min</span>
+    <span class="status">Versión 17 · app a pantalla completa</span>
   </header>
 
   <main class="work">
@@ -2923,6 +2924,17 @@ window.DriveSync = (() => {
 
 DriveSync.init();
 
+/* iOS en modo app (pantalla de inicio) a veces da un alto de ventana menor que la pantalla y deja una franja vacía abajo:
+   en ese modo se usa el alto físico de la pantalla. */
+(function fitHeight(){
+  const set = () => {
+    const portrait = innerHeight >= innerWidth, sw = screen.width, sh = screen.height;
+    let h = innerHeight;
+    if(navigator.standalone || matchMedia('(display-mode: standalone)').matches) h = Math.max(h, portrait ? Math.max(sw, sh) : Math.min(sw, sh));
+    document.documentElement.style.setProperty('--appH', h + 'px');
+  };
+  set(); addEventListener('resize', set); addEventListener('orientationchange', () => setTimeout(set, 250));
+})();
 if('serviceWorker' in navigator && location.protocol === 'https:'){ window.addEventListener('load', () => { navigator.serviceWorker.register('sw.js').catch(() => {}); }); }
 
 </script>
