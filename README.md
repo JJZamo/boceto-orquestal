@@ -34,9 +34,9 @@ Consejos para el iPhone: sube el volumen y desactiva el modo silencio para oír 
 
 Las obras se guardan en la carpeta privada de la app en tu Drive (la misma conexión que usa Mustang EB), así que no aparecen entre tus archivos normales. La sesión de Google dura una hora; después basta con tocar **Reconectar**.
 
-## Tema
+## Tema e intro
 
-La app usa el tema **Noche** (azul noche, diseño H) por defecto. En el menú de la obra, **Tema** permite cambiar a **Claro**. Al abrirla aparece una breve animación de intro; un toque la salta.
+La app usa un solo tema oscuro, **Noche** (azul noche, diseño H). Al abrirla aparece una breve intro con el logo (anillos de las familias, la línea de reproducción y una clave de sol); un toque la salta.
 
 ## Uso en el teléfono
 

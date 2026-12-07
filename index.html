@@ -44,19 +44,6 @@ img{max-width:100%}
   --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:20px;
   --ctl:32px; --tap:44px;
 }
-/* Tema claro opcional (menú de la obra > Tema > Claro) */
-:root[data-theme="light"]{
-  --bg:#eceff4; --panel:#f6f7fa; --panel2:#e8ebf1; --ink:#171b26; --ink2:#454c60; --ink3:#5f667b; --line:#d3d8e2;
-  --accent:#1B2547; --accent-ink:#ffffff; --accent-soft:rgba(27,37,71,.10); --accent-5:rgba(27,37,71,.04); --accent-line:rgba(27,37,71,.18);
-  --danger:#b8342f; --ok:#2e8a5a;
-  --roll:#fbfcfe; --roll-black:#eef0f6; --roll-scale:rgba(27,37,71,.05); --roll-root:rgba(214,122,40,.14);
-  --grid-beat:#dde1ea; --grid-bar:#aeb5c6; --grid-sub:#eceff5; --key-w:#ffffff; --key-b:#2a2f3d; --key-ink:#4a5063; --note-ink:#ffffff;
-  --c-str:#b9801a; --c-wood:#2f8f6a; --c-brass:#c4582f; --c-perc:#b84a79; --c-keys:#7b5cb8; --c-syn:#1f93a6;
-  --shadow:0 8px 24px rgba(47,79,208,.10), 0 2px 6px rgba(47,79,208,.06);
-  --shadow-up:0 -8px 32px rgba(47,79,208,.14);
-  --scrim:rgba(23,27,38,.36);
-  color-scheme:light;
-}
 *{box-sizing:border-box}
 html,body{height:100%}
 body{
@@ -202,8 +189,8 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 .login{position:fixed; inset:0; z-index:70; display:grid; place-items:center; background:var(--bg); padding:max(var(--s5), env(safe-area-inset-top, 0px)) max(var(--s5), env(safe-area-inset-right, 0px)) max(var(--s5), env(safe-area-inset-bottom, 0px)) max(var(--s5), env(safe-area-inset-left, 0px))}
 .login[hidden]{display:none}
 .login-card{width:min(360px, 100%); display:grid; justify-items:center; gap:var(--s4); text-align:center; animation:rise-in .4s cubic-bezier(.2,1,.3,1) both}
-.login-mark{width:96px; display:grid; gap:6px; padding:var(--s3); border-radius:var(--r-lg); background:var(--panel); border:1px solid var(--line)}
-.login-mark i{display:block; height:10px; border-radius:3px; background:var(--c)}
+.login-mark{width:132px}
+.login-mark svg{display:block; width:100%; height:auto; overflow:visible}
 .login-t{margin:var(--s2) 0 0; font:var(--fw-2) var(--fs-4)/1.2 var(--ui)}
 .login-p{margin:0; color:var(--ink2); font-size:var(--fs-2); line-height:1.5; max-width:30ch}
 .login-go{width:100%; height:48px; margin-top:var(--s2); display:flex; align-items:center; justify-content:center; gap:var(--s3); border-radius:var(--r-md); border:0; background:var(--accent); color:var(--accent-ink); font-size:var(--fs-3); font-weight:var(--fw-2); box-shadow:none; transition:transform .08s ease, opacity .15s ease}
@@ -416,18 +403,19 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
 .sp-ring{fill:none; stroke:#1F2A44; stroke-width:1; opacity:0; animation:sp-fade .5s ease .05s forwards}
 .sp-arc{fill:none; stroke-width:7; stroke-linecap:round; stroke-dasharray:0 100; transform-origin:100px 100px; animation:sp-draw 1s cubic-bezier(.3,.7,.2,1) forwards}
 .sp-hand{transform-origin:100px 100px; animation:sp-turn 1.7s cubic-bezier(.45,0,.25,1) .15s both}
-.sp-hub{fill:#111829; stroke:#2A3658; stroke-width:1}
+.sp-clef{opacity:0; transform-origin:100px 100px; animation:sp-pop .55s cubic-bezier(.2,1.4,.4,1) 1.05s forwards}
+@keyframes sp-pop{from{opacity:0; transform:scale(.55)} to{opacity:1; transform:none}}
 .sp-word{font:600 28px/1.1 'Outfit',system-ui,sans-serif; letter-spacing:-.01em; opacity:0; animation:sp-rise .6s cubic-bezier(.2,1,.3,1) .75s forwards}
 .sp-sub{margin-top:-8px; font:400 13px/1 'Red Hat Mono',ui-monospace,monospace; color:#8691B0; opacity:0; animation:sp-rise .6s cubic-bezier(.2,1,.3,1) .95s forwards}
 @keyframes sp-draw{to{stroke-dasharray:var(--l) 100}}
 @keyframes sp-turn{from{transform:rotate(0)} to{transform:rotate(360deg)}}
 @keyframes sp-fade{to{opacity:1}}
 @keyframes sp-rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
-@media (prefers-reduced-motion:reduce){ .sp-ring,.sp-arc,.sp-hand,.sp-word,.sp-sub{animation:none; opacity:1} .sp-arc{stroke-dasharray:var(--l) 100} .splash{transition:none} }
+@media (prefers-reduced-motion:reduce){ .sp-ring,.sp-arc,.sp-hand,.sp-word,.sp-sub,.sp-clef{animation:none; opacity:1} .sp-arc{stroke-dasharray:var(--l) 100} .splash{transition:none} }
 </style>
 </head>
 <body>
-<div id="splash" class="splash" role="presentation"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="sp-ring" cx="100" cy="100" r="88"/><circle class="sp-ring" cx="100" cy="100" r="74"/><circle class="sp-ring" cx="100" cy="100" r="60"/><circle class="sp-ring" cx="100" cy="100" r="46"/><circle class="sp-ring" cx="100" cy="100" r="32"/><circle class="sp-arc" cx="100" cy="100" r="88" pathLength="100" style="stroke:#F2A65A; --l:38; transform:rotate(-70deg); animation-delay:0.1s"/><circle class="sp-arc" cx="100" cy="100" r="74" pathLength="100" style="stroke:#5ED1A8; --l:26; transform:rotate(40deg); animation-delay:0.22s"/><circle class="sp-arc" cx="100" cy="100" r="60" pathLength="100" style="stroke:#F0D05E; --l:30; transform:rotate(160deg); animation-delay:0.34s"/><circle class="sp-arc" cx="100" cy="100" r="46" pathLength="100" style="stroke:#F27BA5; --l:20; transform:rotate(250deg); animation-delay:0.46s"/><circle class="sp-arc" cx="100" cy="100" r="32" pathLength="100" style="stroke:#A399F5; --l:34; transform:rotate(320deg); animation-delay:0.58s"/><g class="sp-hand"><line x1="100" y1="100" x2="100" y2="4" stroke="#E7ECFB" stroke-width="2"/><circle cx="100" cy="4" r="5" fill="#E7ECFB"/></g><circle class="sp-hub" cx="100" cy="100" r="20"/></svg><div class="sp-word">Boceto Orquestal</div><div class="sp-sub">bocetos para orquesta</div></div>
+<div id="splash" class="splash" role="presentation"><svg viewBox="0 0 200 200" aria-hidden="true" class="bo-mark"><circle class="sp-ring" cx="100" cy="100" r="90" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="sp-ring" cx="100" cy="100" r="76" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="sp-ring" cx="100" cy="100" r="62" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="sp-ring" cx="100" cy="100" r="48" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="sp-arc" cx="100" cy="100" r="90" pathLength="100" style="stroke:#F2A65A; --l:38; transform:rotate(-64deg); animation-delay:0.10s"/><circle class="sp-arc" cx="100" cy="100" r="76" pathLength="100" style="stroke:#5ED1A8; --l:28; transform:rotate(38deg); animation-delay:0.24s"/><circle class="sp-arc" cx="100" cy="100" r="62" pathLength="100" style="stroke:#F0D05E; --l:30; transform:rotate(150deg); animation-delay:0.38s"/><circle class="sp-arc" cx="100" cy="100" r="48" pathLength="100" style="stroke:#A399F5; --l:44; transform:rotate(250deg); animation-delay:0.52s"/><g class="sp-hand"><line x1="100" y1="100" x2="100" y2="4" stroke="#E7ECFB" stroke-width="2.5"/><circle cx="100" cy="5" r="5.5" fill="#E7ECFB"/></g><circle cx="100" cy="100" r="36" fill="#111829" stroke="#2A3658" stroke-width="1"/><g class="sp-clef"><path d="M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493.0 -91.0Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91.0 530.0Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45Z" fill="#E7ECFB" transform="translate(100 100) scale(0.03233 -0.03233) translate(-355.5 -468)"/></g></svg><div class="sp-word">Boceto Orquestal</div><div class="sp-sub">bocetos para orquesta</div></div>
 <script>
 (function(){
   var sp = document.getElementById('splash'); if(!sp) return;
@@ -476,13 +464,6 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <label for="keyRoot">Tonalidad <select id="keyRoot"></select><select id="keyScale" aria-label="Escala"></select></label>
       <label for="snap">Cuadrícula <select id="snap"></select></label>
     </div>
-    <div class="theme" role="group" aria-labelledby="themeL">
-      <span id="themeL" class="theme-l">Tema</span>
-      <div class="seg">
-        <button data-theme-set="dark" aria-pressed="true">Noche</button>
-        <button data-theme-set="light" aria-pressed="false">Claro</button>
-      </div>
-    </div>
     <div id="driveBox" class="drive" hidden>
       <div class="drive-head"><span class="theme-l">Google Drive</span><span id="driveState" class="drive-state" role="status">Sin conectar</span></div>
       <div class="drive-acts">
@@ -502,7 +483,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 9 · diseño H</span>
+    <span class="status">Versión 10 · logo nuevo</span>
   </header>
 
   <main class="work">
@@ -755,7 +736,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
 
   <div id="login" class="login" hidden>
     <div class="login-card" role="dialog" aria-labelledby="loginT" aria-describedby="loginText">
-      <div class="login-mark" aria-hidden="true"><i style="--c:var(--c-str); width:46%"></i><i style="--c:var(--c-wood); width:70%; margin-left:22%"></i><i style="--c:var(--c-keys); width:38%; margin-left:8%"></i><i style="--c:var(--c-brass); width:58%; margin-left:36%"></i></div>
+      <div class="login-mark" aria-hidden="true"><svg viewBox="0 0 200 200" aria-hidden="true" class="bo-mark"><circle class="" cx="100" cy="100" r="90" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="" cx="100" cy="100" r="76" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="" cx="100" cy="100" r="62" fill="none" stroke="#1F2A44" stroke-width="1"/><circle class="" cx="100" cy="100" r="48" fill="none" stroke="#1F2A44" stroke-width="1"/><circle cx="100" cy="100" r="90" fill="none" stroke="#F2A65A" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="38 100" transform="rotate(-64 100 100)"/><circle cx="100" cy="100" r="76" fill="none" stroke="#5ED1A8" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="28 100" transform="rotate(38 100 100)"/><circle cx="100" cy="100" r="62" fill="none" stroke="#F0D05E" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="30 100" transform="rotate(150 100 100)"/><circle cx="100" cy="100" r="48" fill="none" stroke="#A399F5" stroke-width="7" stroke-linecap="round" pathLength="100" stroke-dasharray="44 100" transform="rotate(250 100 100)"/><line x1="100" y1="100" x2="100" y2="4" stroke="#E7ECFB" stroke-width="2.5"/><circle cx="100" cy="5" r="5.5" fill="#E7ECFB"/><circle cx="100" cy="100" r="36" fill="#111829" stroke="#2A3658" stroke-width="1"/><g class=""><path d="M314 801Q300 854 291.0 906.0Q282 958 282 1012Q282 1059 288.5 1100.5Q295 1142 307 1177Q320 1217 341.0 1252.5Q362 1288 385.5 1311.0Q409 1334 427 1334Q451 1334 493 1249Q514 1206 524.0 1156.0Q534 1106 534 1049Q534 978 515.0 907.5Q496 837 459.5 775.0Q423 713 372 666L407 498Q422 500 432.0 501.0Q442 502 447 502Q508 502 556.0 467.5Q604 433 632.5 377.0Q661 321 661 254Q661 177 621.5 115.5Q582 54 503 25Q508 8 532 -117Q538 -147 541.0 -164.5Q544 -182 545.0 -195.0Q546 -208 546 -225Q546 -275 521.5 -314.5Q497 -354 455.5 -376.0Q414 -398 363 -398Q311 -398 271.0 -378.5Q231 -359 208.0 -324.5Q185 -290 185 -245Q185 -197 211.5 -165.0Q238 -133 287 -133Q329 -133 355.5 -163.5Q382 -194 382 -236Q382 -272 357.0 -299.0Q332 -326 292 -326H282Q308 -365 364 -365Q433 -365 472.0 -320.0Q511 -275 511 -205Q511 -188 507.0 -159.5Q503 -131 493.0 -91.0Q483 -51 477.5 -25.0Q472 1 470 12Q436 2 390 2Q304 2 222 52Q142 102 96.0 184.0Q50 266 50 361Q50 451 91.0 530.0Q132 609 192.5 675.0Q253 741 314 801ZM341 826Q364 838 390.0 870.5Q416 903 440.0 945.0Q464 987 479.0 1029.5Q494 1072 494 1106Q494 1142 483.0 1163.0Q472 1184 445 1184Q421 1184 398.5 1162.0Q376 1140 358.5 1103.5Q341 1067 331.0 1022.0Q321 977 321 930Q321 898 327.5 872.0Q334 846 341 826ZM495 55Q593 97 593 227Q593 270 571.0 305.5Q549 341 512.0 362.0Q475 383 429 383ZM398 379Q371 373 347.0 353.5Q323 334 308.5 306.5Q294 279 294 248Q294 223 307.0 196.5Q320 170 339 154Q352 142 365 136Q380 129 380 123Q380 120 370 117Q332 126 301.5 151.0Q271 176 253.5 211.5Q236 247 236 287Q236 330 253.5 370.0Q271 410 302.5 442.0Q334 474 374 490L345 641Q229 547 174.5 456.5Q120 366 120 277Q120 212 154.0 156.0Q188 100 247.0 65.5Q306 31 380 31Q400 31 420.5 35.0Q441 39 464 45Z" fill="#E7ECFB" transform="translate(100 100) scale(0.03233 -0.03233) translate(-355.5 -468)"/></g></svg></div>
       <h1 id="loginT" class="login-t">Boceto Orquestal</h1>
       <p id="loginText" class="login-p">Inicia sesión con Google para guardar tus obras en Drive y abrirlas igual en tu PC y tu iPhone.</p>
       <button id="loginGo" class="login-go" disabled><span data-ic="cloud"></span><span id="loginGoTxt">Cargando Google…</span></button>
@@ -1840,12 +1821,16 @@ function drawCircle(){
     g2.strokeStyle = PAL.accent; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(cx, cy); g2.lineTo(ex, ey); g2.stroke();
     g2.fillStyle = PAL.accent; g2.beginPath(); g2.arc(ex, ey, isCoarse() ? 9 : 6, 0, Math.PI * 2); g2.fill();
   }
-  g2.fillStyle = PAL.panel; g2.beginPath(); g2.arc(cx, cy, rIn - 10, 0, Math.PI * 2); g2.fill();
+  const br = Math.min(28, rIn - 14);
+  g2.fillStyle = PAL.panel; g2.beginPath(); g2.arc(cx, cy, br + 8, 0, Math.PI * 2); g2.fill();
+  g2.fillStyle = PAL.accent; g2.beginPath(); g2.arc(cx, cy, br, 0, Math.PI * 2); g2.fill();
+  g2.fillStyle = PAL.roll; const k = br * 0.36;
+  if(T.playing){ g2.fillRect(cx - k * 0.95, cy - k, k * 0.62, k * 2); g2.fillRect(cx + k * 0.33, cy - k, k * 0.62, k * 2); }
+  else { g2.beginPath(); g2.moveTo(cx - k * 0.7, cy - k * 1.05); g2.lineTo(cx + k * 1.1, cy); g2.lineTo(cx - k * 0.7, cy + k * 1.05); g2.closePath(); g2.fill(); }
   const c = chords().find(x => tick >= x.t0 && tick < x.t1), p = posInfo(tick);
-  txt(c ? c.name : (T.playing ? '' : '▶'), cx, cy - (c ? 6 : 0), PAL.ink, '600 15px "Outfit", sans-serif', 'center');
-  if(c) txt((p.bar + 1) + ' · ' + (p.beat + 1), cx, cy + 12, PAL.ink3, sm, 'center');
   const a = posInfo(win.a).bar + 1, b = posInfo(Math.max(win.a, win.b - 1)).bar + 1;
-  txt(range ? 'Región: compases ' + a + '–' + b : 'Compases ' + a + '–' + b, 12, 16, PAL.ink2, '500 12px "Outfit", sans-serif');
+  txt((range ? 'Región ' : 'Compases ') + a + '–' + b + '  ·  ' + (p.bar + 1) + '·' + (p.beat + 1), 12, 16, PAL.ink2, '500 12px "Outfit", sans-serif');
+  if(c) txt(c.name, vw - 12, 16, PAL.ink, '600 15px "Outfit", sans-serif', 'right');
   txt('Anillo: altura · ángulo: tiempo', 12, 33, PAL.ink3, '11px "Outfit", sans-serif');
   txt('Borde: mover reproducción · centro: reproducir', 12, vh - 14, PAL.ink3, '11px "Outfit", sans-serif');
 }
@@ -1853,7 +1838,7 @@ function circDown(e, x, y){
   if(!CS) return;
   const { g, SP, win } = CS, d = Math.hypot(x - g.cx, y - g.cy), act = activeTrack();
   if(d > g.R + Math.max(8, g.dr * 0.6)){ drag = { mode:'scrub', was:T.playing, circ:true, win }; if(T.playing) pauseTransport(); cv.setPointerCapture(e.pointerId); curTick = Math.max(0, circTick(x, y)); requestDraw(); return; }
-  if(d < g.rIn - 10){ togglePlay(); return; }
+  if(d < Math.min(28, g.rIn - 14) + 10){ togglePlay(); return; }
   const k = clamp(Math.round((d - g.rIn) / g.dr), 0, SP.length - 1), p = SP[k], t = circTick(x, y);
   const hit = act.notes.find(n => t >= n.t && t < n.t + n.d && Math.abs(circR(n.p) - d) <= g.dr * 0.55 + 2);
   if(V.tool === 'erase'){ if(hit){ checkpoint(); act.notes = act.notes.filter(n => n !== hit); sel.delete(hit.id); touch(); } return; }
@@ -2492,14 +2477,14 @@ function showExportDone(filename){
 /* ----- Tema: Sistema, Claro u Oscuro (se recuerda en este navegador) ----- */
 const THEME_KEY = 'boceto-orquestal-tema';
 function applyTheme(mode, save){
-  mode = mode === 'light' ? 'light' : 'dark';
+  mode = 'dark';
   document.documentElement.setAttribute('data-theme', mode);
   document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === mode));
   const meta = document.getElementById('metaTheme'); if(meta) meta.setAttribute('content', mode === 'dark' ? '#0A0F1E' : '#eceff4');
   if(save){ try{ localStorage.setItem(THEME_KEY, mode); }catch(e){} }
   readPalette(); requestDraw();
 }
-function storedTheme(){ try{ return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; }catch(e){ return 'dark'; } }
+function storedTheme(){ return 'dark'; }
 
 /* ----- Herramientas y botones ----- */
 const VIEWS = ['roll', 'orq', 'circ'];
