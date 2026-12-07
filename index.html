@@ -425,7 +425,9 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 /* Ajustes para iPhone: el dock llega al borde inferior y su relleno cubre la barra de inicio */
 @media (max-width:760px){
   :root{padding-bottom:0}
-  .mdock{margin-bottom:0; padding-bottom:env(safe-area-inset-bottom, 0px)}
+  /* La barra inferior llega hasta el borde: el espacio seguro inferior lo pone solo ella (no el documento) */
+  :root{padding-bottom:0}
+  .mdock{margin-bottom:0; padding-bottom:max(6px, calc(env(safe-area-inset-bottom, 0px) - 14px))}
 }
 /* App instalada: margen extra bajo la barra de estado para que nada quede bajo su difuminado */
 @media (display-mode: standalone) and (max-width:760px){ body{padding-top:var(--s4)} }
@@ -519,7 +521,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 14 · Tchaikovsky desde la partitura</span>
+    <span class="status">Versión 15 · barra inferior completa</span>
   </header>
 
   <main class="work">
