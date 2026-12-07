@@ -519,7 +519,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 11 · mejoras visuales</span>
+    <span class="status">Versión 12 · suena en silencio</span>
   </header>
 
   <main class="work">
@@ -1257,7 +1257,25 @@ function applyMixTo(g, P, instant){
 }
 function applyMix(){ if(live) applyMixTo(live, S, false); }
 function setRoom(sec){ if(live && live.room !== sec){ live.conv.buffer = makeIR(actx, sec); live.room = sec; } }
+/* iPhone: que suene aunque el interruptor de silencio esté activado, como un video.
+   Safari 16.4+ permite declarar la sesión de audio como reproducción; en versiones anteriores
+   un audio silencioso en bucle convierte la sesión en reproducción de medios. */
+let silentKeep = null;
+function audioAsMedia(){
+  try{ if(navigator.audioSession){ if(navigator.audioSession.type !== 'playback') navigator.audioSession.type = 'playback'; return; } }catch(e){}
+  if(!/iP(hone|ad|od)|Macintosh/.test(navigator.userAgent) || !('ontouchend' in document)) return;
+  if(!silentKeep){
+    const sr = 8000, n = sr / 4, b = new ArrayBuffer(44 + n * 2), d = new DataView(b), w = (o, t) => { for(let i = 0; i < t.length; i++) d.setUint8(o + i, t.charCodeAt(i)); };
+    w(0, 'RIFF'); d.setUint32(4, 36 + n * 2, true); w(8, 'WAVEfmt '); d.setUint32(16, 16, true); d.setUint16(20, 1, true); d.setUint16(22, 1, true);
+    d.setUint32(24, sr, true); d.setUint32(28, sr * 2, true); d.setUint16(32, 2, true); d.setUint16(34, 16, true); w(36, 'data'); d.setUint32(40, n * 2, true);
+    silentKeep = document.createElement('audio'); silentKeep.src = URL.createObjectURL(new Blob([b], { type:'audio/wav' }));
+    silentKeep.loop = true; silentKeep.setAttribute('playsinline', ''); silentKeep.setAttribute('x-webkit-airplay', 'deny');
+  }
+  if(silentKeep.paused) silentKeep.play().catch(() => {});
+}
+document.addEventListener('visibilitychange', () => { if(document.hidden && silentKeep && !T.playing) silentKeep.pause(); });
 function ensureAudio(){
+  audioAsMedia();
   if(!actx){
     const AC = window.AudioContext || window.webkitAudioContext;
     if(!AC) { toast('Este navegador no admite Web Audio.'); return false; }
@@ -2096,7 +2114,7 @@ function velPaint(x, y, first){
   if(sel.has(best.id) && sel.size > 1){ const dv = v - best.v; selNotes().forEach(o => { o.n.v = clamp(o.n.v + dv, 1, 127); }); } else best.v = v;
   eventsDirty = true; requestDraw();
 }
-function ensureAudioSoft(){ if(!actx) ensureAudio(); else if(actx.state !== 'running') actx.resume(); }
+function ensureAudioSoft(){ audioAsMedia(); if(!actx) ensureAudio(); else if(actx.state !== 'running') actx.resume(); }
 
 /* Zoom y desplazamiento */
 function setZoom(ppt, anchorX){
