@@ -98,6 +98,7 @@ h2{margin:0; font:var(--fw-2) var(--fs-1)/1 var(--ui); letter-spacing:.12em; tex
 .drive-state{font-size:var(--fs-1); color:var(--ink2); text-align:right}
 .drive-state[data-s="on"]{color:var(--ok)} .drive-state[data-s="error"],.drive-state[data-s="expired"]{color:var(--danger)}
 .drive-acts{display:flex; flex-wrap:wrap; gap:var(--s2)}
+.arow .ai,.arow .ac,.arow small,.arow .x{display:none}
 .mmenu{position:relative; padding:0; width:var(--tap)}
 @media (min-width:761px){ .drive{display:flex; align-items:center; gap:var(--s3)} .drive-head{gap:var(--s2)} }
 .cloud-dot{position:absolute; top:6px; right:6px; width:8px; height:8px; border-radius:50%; background:var(--ok); box-shadow:0 0 0 2px var(--panel)}
@@ -208,6 +209,14 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 .dlg .card{background:var(--panel); border:1px solid var(--line); border-radius:var(--r-xl); padding:var(--s5); width:min(420px,100%); display:grid; gap:var(--s4); max-height:90vh; overflow:auto; box-shadow:var(--shadow)}
 .dlg h3{margin:0; font:var(--fw-2) var(--fs-4)/1.2 var(--ui)}
 .dlg .acts{display:flex; flex-wrap:wrap; gap:var(--s2); justify-content:flex-end}
+.opts{display:grid; gap:var(--s2)}
+.opt{display:flex; align-items:center; gap:var(--s3); width:100%; padding:var(--s3); border:1px solid var(--accent-line); border-radius:var(--r-md); background:var(--bg); color:var(--ink); text-align:left; cursor:pointer; transition:border-color .15s ease, background .15s ease}
+.opt:hover{border-color:var(--ink3); background:var(--panel2)}
+.opt:disabled{opacity:.5; cursor:progress}
+.oi{display:grid; place-items:center; flex:none; width:40px; height:40px; border-radius:var(--r-sm); background:var(--panel2)}
+.oi svg{width:20px; height:20px; fill:currentColor}
+.ot{display:grid; gap:2px} .ot b{font-weight:var(--fw-2); font-size:var(--fs-3)} .ot small{font-size:var(--fs-1); color:var(--ink3); line-height:1.4}
+.btn.wide{width:100%}
 #toast{position:fixed; left:50%; bottom:calc(var(--s5) + env(safe-area-inset-bottom, 0px)); transform:translateX(-50%); background:var(--ink); color:var(--bg); padding:var(--s2) var(--s4); border-radius:var(--r-sm); font-size:var(--fs-2); opacity:0; pointer-events:none; transition:opacity .2s; z-index:60; max-width:calc(100vw - 32px)}
 #toast.show{opacity:1}
 
@@ -245,7 +254,7 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 }
 
 /* Elementos solo para teléfono: ocultos en pantallas amplias */
-.mtop,.mdock,.mstrips,.mrow,.sh-head,.sh-close,.selbar,.sheet-bg{display:none}
+.mtop,.mdock,.mstrow,.sh-head,.sh-close,.selbar,.sheet-bg,.gridchip,.gridpop{display:none}
 
 @media (max-width:760px){
   /* La app ocupa exactamente la pantalla: el piano roll se queda con todo el alto libre */
@@ -259,34 +268,43 @@ input[type=range]{accent-color:var(--accent); min-width:0}
   .ib{font-size:var(--fs-2)}
   .ib[data-ic]{width:var(--tap)}
 
-  /* Barra superior: menú, título con posición y vista (diseño H) */
-  .mtop{display:flex; align-items:center; gap:var(--s2); flex:none; min-width:0; padding-inline:12px}
-  .mtop .ib{flex:none}
+  /* Barra superior: menú, título con posición y datos de la obra, deshacer y rehacer */
+  .mtop{display:flex; align-items:center; gap:2px; flex:none; min-width:0; padding-inline:12px 6px}
+  .mtop .ib{flex:none} .mtop #mMenu{margin-right:var(--s2)}
+  .mtop #mUndo,.mtop #mRedo{border:0; background:none}
   .mhead{flex:1; min-width:0; display:grid; gap:3px}
   .mtitle{font:600 var(--fs-3)/1.15 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .mpos{font-size:var(--fs-1); color:var(--ink3); white-space:nowrap}
-  .vseg{flex:none} .vseg button{height:40px; padding:0 9px; font-size:12px}
+  .mpos{font-size:var(--fs-1); color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .mtools button[aria-pressed="true"],.vseg button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); box-shadow:none}
 
-  /* Tiras de pista con medidor: tocar elige la pista */
-  .mstrips{display:flex; gap:6px; flex:none; overflow-x:auto; scrollbar-width:none; padding-inline:12px; scroll-padding-inline:12px}
+  /* Tiras de pista y selector de vista con íconos */
+  .mstrow{display:flex; align-items:center; gap:var(--s2); flex:none; padding-inline:12px}
+  .mstrips{flex:1; display:flex; gap:6px; overflow-x:auto; scrollbar-width:none; scroll-padding-inline:8px; -webkit-mask-image:linear-gradient(90deg,#000 88%,transparent); mask-image:linear-gradient(90deg,#000 88%,transparent)}
   .mstrips::-webkit-scrollbar{display:none}
-  .strip{flex:none; min-width:68px; max-width:116px; height:48px; display:grid; align-content:space-between; padding:8px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--panel); color:var(--ink2); text-align:left}
+  .strip{flex:none; max-width:132px; height:46px; display:grid; align-content:center; gap:3px; padding:0 10px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--panel); color:var(--ink2); text-align:left}
   .strip .nm{display:flex; align-items:center; gap:6px; font:var(--fw-2) var(--fs-2)/1 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .strip .nm i{flex:none; width:6px; height:6px; border-radius:3px; background:var(--c)}
-  .strip .lv{display:block; height:4px; border-radius:2px; background:var(--bg); overflow:hidden}
+  .strip .nm i{flex:none; width:7px; height:7px; border-radius:4px; background:var(--c)}
+  .strip .sub{font-size:var(--fs-1); color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .strip .ms{flex:none; width:16px; height:16px; border-radius:4px; font:600 10px/16px var(--ui); text-align:center; color:#0A0F1E}
+  .strip .ms.m{background:var(--c-perc)} .strip .ms.s{background:var(--c-brass)}
+  .strip .lv{display:none; height:3px; border-radius:2px; background:var(--bg); overflow:hidden}
+  .mstrips.live .strip .lv{display:block}
   .strip .lv b{display:block; height:100%; width:0; background:var(--c); transition:width .08s linear}
-  .strip[aria-pressed="true"]{background:var(--panel2); border-color:var(--accent-line); color:var(--ink)}
-  .strip.muted{opacity:.45}
+  .strip[aria-pressed="true"]{background:var(--panel2); border-color:var(--accent-line); color:var(--ink); padding-right:14px}
+  .strip.muted .nm{opacity:.55}
+  .vicons{flex:none} .vicons button{width:38px; height:40px; padding:0; display:grid; place-items:center}
+  .vicons span{display:flex} .vicons svg{width:18px; height:18px; fill:currentColor}
 
-  /* Pista activa (abre la lista) con deshacer y rehacer */
-  .mrow{display:flex; align-items:center; gap:2px; flex:none; margin-top:-4px; margin-bottom:-4px; padding-inline:8px 4px}
-  .mtrack{flex:1; min-width:0; height:var(--tap); display:flex; align-items:center; gap:var(--s2); padding:0 var(--s1); border:0; background:none; color:var(--ink); text-align:left}
-  .mtrack .dot{flex:none; width:8px; height:8px; border-radius:4px}
-  .mtrack .nm{flex:none; max-width:55%; font:var(--fw-2) var(--fs-1)/1 var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .mtrack .sub{flex:1; min-width:0; font-size:var(--fs-1); color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
-  .mtrack .car{flex:none; color:var(--ink3); font-size:var(--fs-1)}
-  .mrow .ib{border:0; background:none}
+  /* Cuadrícula siempre visible: chip en la esquina del piano roll */
+  .stage{position:relative}
+  .gridchip{display:flex; position:absolute; left:0; top:0; z-index:4; width:44px; height:63px; flex-direction:column; align-items:center; justify-content:center; gap:2px; padding:0; border:0; border-right:1px solid var(--line); border-bottom:1px solid var(--line); border-radius:0; background:var(--panel); color:var(--ink); font:500 var(--fs-1)/1 var(--mono)}
+  .gridchip i{font-style:normal; color:var(--ink3); font-size:9px}
+  body[data-view="circ"] .gridchip{display:none}
+  .gridpop:not([hidden]){display:grid; position:absolute; left:6px; top:68px; z-index:6; gap:2px; padding:var(--s1); min-width:180px; border:1px solid var(--accent-line); border-radius:var(--r-md); background:var(--panel2); box-shadow:var(--shadow)}
+  .gridpop .gl{padding:6px 10px 4px; font-size:var(--fs-1); color:var(--ink3); text-transform:uppercase; letter-spacing:.08em}
+  .gridpop button{height:40px; padding:0 10px; border:0; border-radius:var(--r-sm); background:none; color:var(--ink); text-align:left; font-size:var(--fs-2)}
+  .gridpop button[aria-pressed="true"]{background:var(--accent-soft); font-weight:600}
+  .gridpop .q{border-top:1px solid var(--line); border-radius:0 0 var(--r-sm) var(--r-sm); margin-top:2px}
 
   /* Barra inferior: herramientas y transporte en la zona del pulgar, y pestañas de paneles */
   .mdock{display:grid; flex:none; padding:var(--s2) 12px 0; border-top:1px solid var(--line); background:var(--panel)}
@@ -317,6 +335,10 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 
   .endcard{bottom:calc(132px + env(safe-area-inset-bottom, 0px))}
   #toast{bottom:calc(140px + env(safe-area-inset-bottom, 0px))}
+  .dlg{place-items:end stretch; padding:0}
+  .dlg .card{width:100%; max-height:88vh; border-radius:var(--r-xl) var(--r-xl) 0 0; border-bottom:0; padding:var(--s4) var(--s4) calc(var(--s4) + env(safe-area-inset-bottom, 0px)); animation:sheet-up .22s cubic-bezier(.2,1,.3,1)}
+  .dlg .card::before{content:""; justify-self:center; width:36px; height:4px; margin-top:-6px; border-radius:2px; background:var(--accent-line)}
+  @keyframes sheet-up{from{transform:translateY(40px); opacity:.4} to{transform:none; opacity:1}}
 
   /* Hojas inferiores: Obra, Pistas, Herramientas y Ajustes */
   .top,.tracks,.tools,.insp{
@@ -335,26 +357,40 @@ input[type=range]{accent-color:var(--accent); min-width:0}
   .sh-head h2,.tracks .pane-head h2{font-size:var(--fs-3); letter-spacing:0; text-transform:none; color:var(--ink); font-weight:var(--fw-2)}
   .sh-close{display:inline-block}
 
-  /* Contenido de cada hoja */
-  .top{display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:var(--s4)}
-  .top > *{flex:none; order:3}
-  .top > .sh-head{order:0} .top > .brand{order:1} .top > #driveBox{order:2; padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-md); background:var(--panel2)}
-  .top .brand{flex:none}
-  .top .wordmark{display:none}
-  #title{font-size:var(--fs-3); border-bottom-color:var(--line); padding:var(--s2) 0}
-  #btnStart,#btnStop,#btnPlay,#btnRec,#pos,#btnLoop{display:none}
-  .top .fields{display:grid; grid-template-columns:1fr 1fr; gap:var(--s3)}
-  .top .fields label{flex-direction:column; align-items:stretch; gap:var(--s1)}
+  /* Contenido de cada hoja. Menú Obra en tres tarjetas: Obra, Archivo y Google Drive */
+  .top{display:flex; flex-direction:column; flex-wrap:nowrap; align-items:stretch; gap:0}
+  .top > *{flex:none; order:6}
+  .top > .sh-head{order:0; margin-bottom:var(--s3)}
+  .top > .brand,.top > .fields,.top > .transport{background:var(--bg); border:1px solid var(--line); border-block-width:0; padding:0 var(--s3)}
+  .top > .brand{order:1; display:grid; gap:var(--s2); border-top-width:1px; border-radius:var(--r-lg) var(--r-lg) 0 0; padding-top:var(--s3)}
+  .top > .brand::before{content:"Obra"; font-size:var(--fs-1); color:var(--ink3); text-transform:uppercase; letter-spacing:.08em}
+  .top .brand{flex:none} .top .wordmark{display:none}
+  #title{font-size:var(--fs-3); background:var(--panel); border:1px solid var(--line); border-radius:var(--r-sm); padding:0 var(--s3)}
+  .top > .fields{order:2; display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); padding-top:var(--s2)}
+  .top .fields label{flex-direction:column; align-items:stretch; gap:4px; padding:6px var(--s2) var(--s1); border:1px solid var(--line); border-radius:var(--r-sm); background:var(--panel); font-size:11px; letter-spacing:0; text-transform:none}
   .top .fields label[for="keyRoot"]{grid-column:1 / -1}
-  .top .fields select,.top .fields input{width:100%}
-  .theme{flex-direction:column; align-items:stretch; gap:var(--s1)}
-  .top .seg{display:flex}
-  .top .seg button{flex:1; height:40px; font-size:var(--fs-2)}
+  .top .fields label[for="keyRoot"] select{margin-top:2px}
+  .top .fields select,.top .fields input{width:100%; height:34px; border:0; background:none; padding:0; font-size:var(--fs-3)}
+  .top > .transport{order:3; display:grid; grid-template-columns:1fr 1fr; gap:var(--s2); padding-top:var(--s2); padding-bottom:var(--s3); border-bottom-width:1px; border-radius:0 0 var(--r-lg) var(--r-lg)}
+  .top > .transport .ib{width:100%; justify-content:center}
+  #btnStart,#btnStop,#btnPlay,#btnRec,#pos,#btnLoop{display:none}
+  .top > .actions{order:4; display:grid; gap:0; margin-top:var(--s3); padding:var(--s2) var(--s3) var(--s1); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--bg)}
+  .top > .actions::before{content:"Archivo"; font-size:var(--fs-1); color:var(--ink3); text-transform:uppercase; letter-spacing:.08em; padding:var(--s1) 0}
+  .top .actions #btnUndo,.top .actions #btnRedo,.top .actions .sep{display:none}
+  .arow{height:auto !important; min-height:54px; width:100%; display:flex; align-items:center; gap:var(--s3); padding:var(--s2) 0; border:0 !important; border-top:1px solid var(--line) !important; border-radius:0; background:none !important; color:var(--ink) !important; text-align:left; font-size:var(--fs-3)}
+  #btnNew.arow{border-top:0 !important}
+  .arow .ai{display:grid; place-items:center; flex:none; width:36px; height:36px; border-radius:var(--r-sm); background:var(--panel2)}
+  .arow .ai svg{width:18px; height:18px; fill:currentColor}
+  .arow .at{flex:1; display:grid; gap:2px; font-weight:var(--fw-2)}
+  .arow small{display:block; font-size:var(--fs-1); font-weight:400; color:var(--ink3)} .arow .x{display:inline}
+  .master select{background:var(--panel2); color:var(--ink); border:1px solid var(--line); border-radius:var(--r-sm); height:40px; padding:0 var(--s2)}
+  .arow .ac{display:flex; color:var(--ink3)} .arow .ac svg{width:18px; height:18px; fill:currentColor}
+  .top > #driveBox{order:5; margin-top:var(--s3); padding:var(--s3); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--bg)}
+  .top > .status{order:7; margin-top:var(--s2)}
   .drive-acts .ib{flex:1 1 auto}
   .wk{grid-template-columns:minmax(0,1fr) auto}
   .wk .del{grid-column:1 / -1; justify-self:start}
   #bpm{width:100%}
-  .top .actions #btnUndo,.top .actions #btnRedo,.top .actions .sep{display:none}
   .status{margin-left:0}
 
   .tracks{display:flex; flex-direction:column; padding-top:0}
@@ -428,19 +464,19 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
 <div id="app">
   <div class="mtop" aria-label="Barra principal">
     <button id="mMenu" class="ib mmenu" aria-label="Obra: título, tempo, tonalidad, cuadrícula, archivo y Drive"><span data-ic="menu"></span><i id="cloudDot" class="cloud-dot" hidden></i></button>
-    <div class="mhead"><b id="mTitle" class="mtitle"></b><span id="mPos" class="mpos mono" aria-live="off">1·1 0:00</span></div>
-    <div class="seg vseg" role="group" aria-label="Vista">
-      <button data-view="roll" aria-pressed="true">Roll</button>
-      <button data-view="orq" aria-pressed="false">Orquesta</button>
-      <button data-view="circ" aria-pressed="false">Círculo</button>
-    </div>
-  </div>
-  <div id="mStrips" class="mstrips" role="group" aria-label="Pistas"></div>
-  <div class="mrow">
-    <button id="mTrack" class="mtrack" aria-label="Cambiar de pista"><i class="dot"></i><span class="nm"></span><span class="sub"></span><span class="car" aria-hidden="true">▾</span></button>
+    <div class="mhead"><b id="mTitle" class="mtitle"></b><span class="mpos mono"><span id="mPos" aria-live="off">1·1 0:00</span><span id="mMeta"></span></span></div>
     <button id="mUndo" class="ib" data-ic="undo" aria-label="Deshacer"></button>
     <button id="mRedo" class="ib" data-ic="redo" aria-label="Rehacer"></button>
   </div>
+  <div class="mstrow">
+    <div id="mStrips" class="mstrips" role="group" aria-label="Pistas: toca para elegir; toca la activa para ver todas"></div>
+    <div class="seg vseg vicons" role="group" aria-label="Vista">
+      <button data-view="roll" aria-pressed="true" aria-label="Piano roll"><span data-ic="vroll"></span></button>
+      <button data-view="orq" aria-pressed="false" aria-label="Orquesta"><span data-ic="vorq"></span></button>
+      <button data-view="circ" aria-pressed="false" aria-label="Círculo"><span data-ic="vcirc"></span></button>
+    </div>
+  </div>
+  <button id="mTrack" class="mtrack" hidden aria-label="Cambiar de pista"><i class="dot"></i><span class="nm"></span><span class="sub"></span></button>
 
   <header class="top">
     <div class="sh-head"><h2>Obra</h2><button class="btn sh-close">Listo</button></div>
@@ -476,14 +512,14 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <button id="btnUndo" class="ib" data-ic="undo" title="Deshacer (Ctrl+Z)" aria-label="Deshacer"></button>
       <button id="btnRedo" class="ib" data-ic="redo" title="Rehacer (Ctrl+Y)" aria-label="Rehacer"></button>
       <span class="sep"></span>
-      <button id="btnNew" class="ib txt">Nueva</button>
-      <button id="btnOpen" class="ib txt">Abrir</button>
-      <button id="btnExport" class="ib txt primary">Exportar</button>
-      <button id="btnGuide" class="ib txt">Guía</button>
+      <button id="btnNew" class="ib txt arow"><span class="ai" data-ic="plus"></span><span class="at"><span>Nueva<span class="x"> obra</span></span><small>Plantilla, en blanco o ejemplo</small></span><span class="ac" data-ic="chev"></span></button>
+      <button id="btnOpen" class="ib txt arow"><span class="ai" data-ic="open"></span><span class="at">Abrir<small>MIDI o proyecto .json</small></span><span class="ac" data-ic="chev"></span></button>
+      <button id="btnExport" class="ib txt primary arow"><span class="ai" data-ic="export"></span><span class="at">Exportar<small>MIDI, WAV o proyecto</small></span><span class="ac" data-ic="chev"></span></button>
+      <button id="btnGuide" class="ib txt arow"><span class="ai" data-ic="help"></span><span class="at">Guía<small>Cómo escribir, seleccionar y escuchar</small></span><span class="ac" data-ic="chev"></span></button>
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 10 · logo nuevo</span>
+    <span class="status">Versión 11 · mejoras visuales</span>
   </header>
 
   <main class="work">
@@ -503,6 +539,8 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
     </aside>
 
     <section class="stage" aria-label="Piano roll">
+        <button id="gridChip" class="gridchip" aria-label="Cuadrícula y cuantizar" aria-haspopup="true"><span id="gridChipV">1/8</span><i aria-hidden="true">▾</i></button>
+        <div id="gridPop" class="gridpop" role="menu" hidden></div>
       <div class="tools" role="toolbar" aria-label="Herramientas de edición">
         <div class="sh-head"><h2>Herramientas</h2><button class="btn sh-close">Listo</button></div>
         <div class="grp" role="group" aria-label="Herramienta">
@@ -674,26 +712,26 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
   <div id="dlgNew" class="dlg" hidden>
     <div class="card" role="dialog" aria-labelledby="dlgNewT">
       <h3 id="dlgNewT">Nueva obra</h3>
-      <p class="note-txt">La obra actual se guarda sola en este navegador, pero al crear una nueva se reemplaza. Puedes deshacer con Ctrl+Z.</p>
-      <div class="acts" style="justify-content:stretch">
-        <button id="newTemplate" class="btn pri">Plantilla de orquesta</button>
-        <button id="newBlank" class="btn">En blanco</button>
-        <button id="newDemo" class="btn">Cargar ejemplo</button>
-        <button id="newCancel" class="btn">Cancelar</button>
+      <p class="note-txt">La obra actual se reemplaza; puedes deshacer con Ctrl+Z.</p>
+      <div class="opts">
+        <button id="newTemplate" class="opt"><span class="oi" data-ic="orch"></span><span class="ot"><b>Plantilla de orquesta</b><small>15 pistas ordenadas por familia, listas para escribir.</small></span></button>
+        <button id="newBlank" class="opt"><span class="oi" data-ic="blank"></span><span class="ot"><b>En blanco</b><small>Una obra vacía; agregas las pistas que necesites.</small></span></button>
+        <button id="newDemo" class="opt"><span class="oi" data-ic="demo"></span><span class="ot"><b>Cargar ejemplo</b><small>Una pieza corta en Re menor para escuchar cómo funciona.</small></span></button>
       </div>
+      <button id="newCancel" class="btn wide">Cancelar</button>
     </div>
   </div>
 
   <div id="dlgExport" class="dlg" hidden>
     <div class="card" role="dialog" aria-labelledby="dlgExT">
       <h3 id="dlgExT">Exportar</h3>
-      <p class="note-txt">El visor solo permite guardar algunos tipos de archivo. Por eso el MIDI y el WAV se entregan dentro de un .zip: al abrirlo encuentras el .mid o el .wav listo para MuseScore o tu DAW.</p>
-      <div class="acts" style="justify-content:stretch">
-        <button id="exMidi" class="btn pri">MIDI (.zip)</button>
-        <button id="exWav" class="btn pri">Audio WAV (.zip)</button>
-        <button id="exJson" class="btn">Proyecto (.json)</button>
-        <button id="exClose" class="btn">Cerrar</button>
+      <div class="opts">
+        <button id="exMidi" class="opt"><span class="oi" data-ic="midi"></span><span class="ot"><b>MIDI</b><small>Una pista por instrumento, con tempo y compás. Para MuseScore, Logic o Dorico.</small></span></button>
+        <button id="exWav" class="opt"><span class="oi" data-ic="wave"></span><span class="ot"><b>Audio WAV</b><small>Mezcla estéreo de toda la obra, con la reverb de la sala.</small></span></button>
+        <button id="exJson" class="opt"><span class="oi" data-ic="json"></span><span class="ot"><b>Proyecto (.json)</b><small>Copia completa para abrirla en otro equipo.</small></span></button>
       </div>
+      <p class="note-txt">El MIDI y el WAV se entregan dentro de un .zip: al abrirlo encuentras el archivo listo.</p>
+      <button id="exClose" class="btn wide">Cerrar</button>
       <div id="exDone" class="done" hidden>
         <span class="done-ic" data-ic="check"></span>
         <b id="exDoneTitle">Tu obra está lista</b>
@@ -1574,7 +1612,7 @@ function importFile(file){
 }
 /* ===== Piano roll: geometría y dibujo en canvas ===== */
 const cv = $('roll'), g2 = cv.getContext('2d'), scroller = $('scroller'), sizer = $('sizer');
-let KEYW = 60, RULER_H = 22; const MARK_H = 16, CHORD_H = 17, VEL_H = 88, LANE_H = 46, PITCH_N = PITCH_HI - PITCH_LO + 1;
+let KEYW = 60, RULER_H = 22, LANE_H = 52; const MARK_H = 16, CHORD_H = 17, VEL_H = 88, PITCH_N = PITCH_HI - PITCH_LO + 1;
 let HDR = RULER_H + MARK_H + CHORD_H;
 const DRUMS = { 36:'Bombo', 38:'Caja', 42:'Charles', 47:'Tom', 49:'Platillo', 54:'Pandereta', 81:'Triángulo' };
 let PAL = {};
@@ -1583,7 +1621,7 @@ let vw = 0, vh = 0, sx = 0, sy = 0;
 function readPalette(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
   PAL = { roll:v('--roll'), black:v('--roll-black'), scale:v('--roll-scale'), root:v('--roll-root'), beat:v('--grid-beat'), bar:v('--grid-bar'), sub:v('--grid-sub'),
-    keyW:v('--key-w'), keyB:v('--key-b'), keyInk:v('--key-ink'), ink:v('--ink'), ink2:v('--ink2'), ink3:v('--ink3'), panel:v('--panel'), panel2:v('--panel2'), line:v('--line'),
+    keyW:v('--key-w'), keyB:v('--key-b'), keyInk:v('--key-ink'), ink:v('--ink'), ink2:v('--ink2'), ink3:v('--ink3'), panel:v('--panel'), panel2:v('--panel2'), line:v('--line'), cPerc:v('--c-perc'), cBrass:v('--c-brass'),
     accent:v('--accent'), soft:v('--accent-soft'), danger:v('--danger'), noteInk:v('--note-ink'), sec:{} };
   for(const k in SECTIONS) PAL.sec[k] = v(SECTIONS[k].v);
 }
@@ -1597,7 +1635,7 @@ const yPitch = y => PITCH_HI - Math.floor((y - HDR + sy) / V.rowH);
 
 function requestDraw(){ if(redrawReq) return; redrawReq = true; requestAnimationFrame(() => { redrawReq = false; draw(); }); }
 function layout(){
-  KEYW = isPhone() ? 44 : 60; RULER_H = isCoarse() ? 30 : 22; HDR = RULER_H + MARK_H + CHORD_H;
+  KEYW = isPhone() ? 44 : 60; RULER_H = isCoarse() ? 30 : 22; HDR = RULER_H + MARK_H + CHORD_H; LANE_H = isPhone() ? 58 : 52;
   const w = scroller.clientWidth, h = scroller.clientHeight; if(!w || !h) return;
   const dpr = window.devicePixelRatio || 1;
   if(w !== vw || h !== vh || cv.width !== Math.round(w * dpr)){ vw = w; vh = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
@@ -1656,9 +1694,9 @@ function drawRoll(){
   g2.lineWidth = 1; gridLines(top, bot, true); rangeBand(top, bot);
   const tmin = xTick(KEYW) - 4, tmax = xTick(vw) + 4, pmin = PITCH_HI - r1 - 1, pmax = PITCH_HI - r0 + 1;
   if(V.ghost){
-    g2.globalAlpha = 0.3;
-    for(const t of S.tracks){ if(t === act) continue; g2.fillStyle = trkColor(t);
-      for(const n of t.notes){ if(n.t > tmax || n.t + n.d < tmin || n.p < pmin || n.p > pmax) continue; const r = noteRect(n); g2.fillRect(r.x, r.y + 2, r.w, r.h - 4); } }
+    g2.globalAlpha = 0.5; g2.lineWidth = 1.25;
+    for(const t of S.tracks){ if(t === act) continue; g2.strokeStyle = trkColor(t);
+      for(const n of t.notes){ if(n.t > tmax || n.t + n.d < tmin || n.p < pmin || n.p > pmax) continue; const r = noteRect(n); g2.strokeRect(r.x + 1, r.y + 2.5, Math.max(1, r.w - 2), r.h - 5); } }
     g2.globalAlpha = 1;
   }
   const col = trkColor(act), showLbl = V.rowH >= 13;
@@ -1710,22 +1748,29 @@ function drawVelocity(act, col, y0){
 }
 function drawOrchestra(){
   const top = HDR; g2.save(); g2.beginPath(); g2.rect(0, top, vw, vh - top); g2.clip();
+  g2.save(); g2.beginPath(); g2.rect(KEYW, top, vw - KEYW, vh - top); g2.clip(); gridLines(top, vh, false); rangeBand(top, vh); g2.restore();
   S.tracks.forEach((t, i) => {
     const y = top + i * LANE_H - sy, ins = instOf(t), col = trkColor(t), act = t.id === activeId;
     if(y > vh || y + LANE_H < top) return;
-    g2.fillStyle = act ? PAL.soft : (i % 2 ? PAL.black : PAL.roll); g2.fillRect(KEYW, y, vw - KEYW, LANE_H);
-    g2.fillStyle = PAL.panel; g2.fillRect(0, y, KEYW, LANE_H); g2.fillStyle = col; g2.fillRect(0, y, 4, LANE_H);
-    g2.save(); g2.beginPath(); g2.rect(5, y, KEYW - 6, LANE_H); g2.clip();
-    txt(t.name, 9, y + 14, t.mute ? PAL.ink3 : PAL.ink, '500 11px "Outfit", sans-serif'); txt(t.solo ? 'solo' : t.mute ? 'silencio' : '', 9, y + 30, PAL.ink3, '11px "Outfit", sans-serif'); g2.restore();
-    g2.strokeStyle = PAL.line; g2.beginPath(); g2.moveTo(0, y + LANE_H - 0.5); g2.lineTo(vw, y + LANE_H - 0.5); g2.stroke();
+    if(act){ g2.fillStyle = PAL.soft; g2.fillRect(0, y, vw, LANE_H); }
+    g2.fillStyle = PAL.panel; g2.fillRect(0, y, KEYW, LANE_H); g2.fillStyle = col; g2.fillRect(0, y + 3, act ? 5 : 3, LANE_H - 6);
+    g2.strokeStyle = PAL.line; g2.lineWidth = 1; g2.beginPath(); g2.moveTo(0, y + LANE_H - 0.5); g2.lineTo(vw, y + LANE_H - 0.5); g2.stroke();
     let lo = 127, hi = 0; for(const n of t.notes){ if(n.p < lo) lo = n.p; if(n.p > hi) hi = n.p; }
     if(lo > hi){ lo = ins.lo; hi = ins.hi; } lo -= 1; hi += 1; if(hi - lo < 12){ const c = (hi + lo) / 2; lo = c - 6; hi = c + 6; }
-    const rh = Math.max(2, (LANE_H - 8) / (hi - lo + 1)), tmin = xTick(KEYW) - 4, tmax = xTick(vw) + 4;
-    g2.fillStyle = col; g2.globalAlpha = t.mute ? 0.25 : 0.9;
-    for(const n of t.notes){ if(n.t > tmax || n.t + n.d < tmin) continue; g2.fillRect(tickX(n.t), y + 4 + (hi - n.p) * rh, Math.max(2, n.d * V.ppt - 0.5), Math.max(2, rh - 0.5)); }
+    const nTop = y + 20, nH = LANE_H - 25, rh = nH / (hi - lo + 1), bh = Math.max(3, Math.min(6, rh * 1.6)), tmin = xTick(KEYW) - 4, tmax = xTick(vw) + 4;
+    g2.save(); g2.beginPath(); g2.rect(KEYW, y, vw - KEYW, LANE_H); g2.clip();
+    g2.fillStyle = col; g2.globalAlpha = t.mute ? 0.25 : act ? 1 : 0.85;
+    for(const n of t.notes){ if(n.t > tmax || n.t + n.d < tmin) continue; const ny = nTop + (hi - n.p) * rh + rh / 2 - bh / 2;
+      const nx = tickX(n.t), nw = Math.max(3, n.d * V.ppt - 1.5); if(g2.roundRect){ g2.beginPath(); g2.roundRect(nx, ny, nw, bh, bh / 2); g2.fill(); } else g2.fillRect(nx, ny, nw, bh); }
     g2.globalAlpha = 1;
+    const label = t.name + (ins.name !== t.name ? '  ·  ' + ins.name : ''), lx = KEYW + 8;
+    g2.font = '500 12px "Outfit", sans-serif'; const lw = g2.measureText(label).width;
+    g2.fillStyle = act ? PAL.panel2 : PAL.roll; g2.globalAlpha = 0.85; g2.fillRect(lx - 4, y + 3, lw + 8 + (t.mute || t.solo ? 22 : 0), 15); g2.globalAlpha = 1;
+    txt(label, lx, y + 11, t.mute ? PAL.ink3 : PAL.ink, '500 12px "Outfit", sans-serif');
+    if(t.mute || t.solo){ const bx = lx + lw + 6; g2.fillStyle = t.mute ? PAL.cPerc : PAL.cBrass; g2.fillRect(bx, y + 4, 14, 13); txt(t.mute ? 'M' : 'S', bx + 7, y + 11, '#0A0F1E', '600 10px "Outfit", sans-serif', 'center'); }
+    g2.restore();
   });
-  g2.restore(); g2.save(); g2.beginPath(); g2.rect(KEYW, top, vw - KEYW, vh - top); g2.clip(); gridLines(top, vh, false); rangeBand(top, vh); g2.restore();
+  g2.restore();
   g2.strokeStyle = PAL.line; g2.beginPath(); g2.moveTo(KEYW + 0.5, HDR); g2.lineTo(KEYW + 0.5, vh); g2.stroke();
 }
 function drawHeader(){
@@ -2086,6 +2131,19 @@ const ICONS = {
   check:'<svg viewBox="0 0 24 24"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>',
   cloud:'<svg viewBox="0 0 24 24"><path d="M19.4 10.1A7 7 0 006.2 8.2 5.5 5.5 0 006.5 19h12.3a4.5 4.5 0 00.6-8.9zM10.5 16.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>',
+  vroll:'<svg viewBox="0 0 24 24"><path d="M3 5h8v3H3zM9 10.5h10v3H9zM5 16h7v3H5z"/></svg>',
+  vorq:'<svg viewBox="0 0 24 24"><path d="M3 4h18v4H3zM3 10h18v4H3zM3 16h18v4H3z" opacity=".35"/><path d="M5 5.5h6v1H5zM12 11.5h7v1h-7zM7 17.5h5v1H7z"/></svg>',
+  vcirc:'<svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 110 18 9 9 0 010-18zm0 2a7 7 0 100 14 7 7 0 000-14zm0 3a4 4 0 110 8 4 4 0 010-8z"/></svg>',
+  midi:'<svg viewBox="0 0 24 24"><path d="M4 4h16v16H4zm2 2v12h3v-5h1V6zm6 0v7h1v5h2v-5h1V6zm6 0h-1v7h-1v5h2z"/></svg>',
+  wave:'<svg viewBox="0 0 24 24"><path d="M2 11h2v2H2zm4-4h2v10H6zm4-4h2v18h-2zm4 6h2v6h-2zm4-3h2v12h-2z"/></svg>',
+  json:'<svg viewBox="0 0 24 24"><path d="M6 2h8l6 6v14H6zm7 1.5V9h5.5zM8 13h8v2H8zm0 4h8v2H8z"/></svg>',
+  orch:'<svg viewBox="0 0 24 24"><path d="M3 4h18v3H3zm0 6.5h18v3H3zM3 17h18v3H3z"/></svg>',
+  blank:'<svg viewBox="0 0 24 24"><path d="M5 3h14v18H5zm2 2v14h10V5z"/></svg>',
+  demo:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zm-2 5.5v9l7-4.5z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24"><path d="M11 4h2v7h7v2h-7v7h-2v-7H4v-2h7z"/></svg>',
+  open:'<svg viewBox="0 0 24 24"><path d="M3 5h7l2 2h9v12H3zm2 4v8h14V9z"/></svg>',
+  help:'<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 110 20 10 10 0 010-20zm0 2a8 8 0 100 16 8 8 0 000-16zm-1 11h2v2h-2zm1-9a3.5 3.5 0 012 6.4c-.6.4-1 .8-1 1.6h-2c0-1.6.8-2.4 1.6-3A1.5 1.5 0 1010.5 9h-2A3.5 3.5 0 0112 6z"/></svg>',
+  chev:'<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6-1.4-1.4L12.2 12 7.6 7.4z"/></svg>',
   tracks:'<svg viewBox="0 0 24 24"><path d="M3 5h12v2H3zM3 11h12v2H3zM3 17h8v2H3zM19 7h2v10.5a2.5 2.5 0 11-2-2.45z"/></svg>',
   export:'<svg viewBox="0 0 24 24"><path d="M11 4.8L7.4 8.4 6 7l6-6 6 6-1.4 1.4L13 4.8V15h-2zM4 14h2v5h12v-5h2v7H4z"/></svg>',
   copy:'<svg viewBox="0 0 24 24"><path d="M8 7V3h13v13h-4v-2h2V5h-9v2zM3 8h13v13H3zm2 2v9h9v-9z"/></svg>',
@@ -2126,7 +2184,21 @@ function syncControls(){
   $('keyRoot').value = S.key.root; $('keyScale').value = S.key.scale; $('snap').value = V.snap;
   $('mVol').value = S.master.vol; $('mRev').value = S.master.rev; $('mRoom').value = String(S.master.room);
   $('mVolO').textContent = Math.round(S.master.vol * 100) + '%'; $('mRevO').textContent = Math.round(S.master.rev * 100) + '%';
-  $('barsIn').value = S.bars;
+  $('barsIn').value = S.bars; refreshMeta(); refreshGridChip();
+}
+function refreshMeta(){
+  const el = $('mMeta'); if(!el) return; const sc = $('keyScale').selectedOptions[0], rt = $('keyRoot').selectedOptions[0];
+  const mode = sc ? (/menor/i.test(sc.text) ? ' menor' : /mayor/i.test(sc.text) ? ' mayor' : ' ' + sc.text.toLowerCase()) : '';
+  el.textContent = ' · ♩ ' + S.tempos[0].bpm + ' · ' + S.meters[0].n + '/' + S.meters[0].d + ' · ' + (rt ? rt.text : '') + mode;
+}
+/* Chip de cuadrícula en la esquina del piano roll: abre las duraciones y Cuantizar */
+function refreshGridChip(){ const o = $('snap').selectedOptions[0]; if($('gridChipV')) $('gridChipV').textContent = o ? o.text.replace(/\s*\(.*\)/, '').slice(0, 6) : V.snap; }
+function openGridPop(){
+  const pop = $('gridPop'); if(!pop.hidden){ pop.hidden = true; return; }
+  pop.replaceChildren(h('div', { class:'gl' }, 'Cuadrícula'));
+  [...$('snap').options].forEach(o => pop.append(h('button', { role:'menuitemradio', 'aria-pressed':o.value === $('snap').value, onclick:() => { $('snap').value = o.value; $('snap').dispatchEvent(new Event('change', { bubbles:true })); pop.hidden = true; refreshGridChip(); } }, o.text)));
+  pop.append(h('button', { class:'q', role:'menuitem', onclick:() => { pop.hidden = true; if(!sel.size){ toast('Selecciona notas para cuantizar'); return; } quantizeSel(); } }, 'Cuantizar selección'));
+  pop.hidden = false;
 }
 function updateTransportUI(){
   $('btnPlay').innerHTML = T.playing ? ICONS.pause : ICONS.play; $('btnPlay').setAttribute('aria-label', T.playing ? 'Pausar' : 'Reproducir');
@@ -2165,8 +2237,12 @@ function refreshStrips(){
   const box = $('mStrips'); if(!box) return; const keep = box.scrollLeft; box.replaceChildren();
   S.tracks.forEach(t => {
     const ins = instOf(t), on = t.id === activeId;
-    box.append(h('button', { class:'strip' + (t.mute ? ' muted' : ''), 'data-id':t.id, 'aria-pressed':on, title:t.name + ' · ' + ins.name, style:'--c:var(' + SECTIONS[ins.sec].v + ')', onclick:() => selectTrack(t.id) },
-      h('span', { class:'nm' }, h('i'), t.name), h('span', { class:'lv', 'aria-hidden':'true' }, h('b'))));
+    const nm = h('span', { class:'nm' }, h('i'), t.name);
+    if(t.mute) nm.append(h('span', { class:'ms m', title:'Silenciada' }, 'M')); else if(t.solo) nm.append(h('span', { class:'ms s', title:'Solo' }, 'S'));
+    const kids = [nm];
+    if(on) kids.push(h('span', { class:'sub' }, ins.name !== t.name ? ins.name : t.notes.length + (t.notes.length === 1 ? ' nota' : ' notas')));
+    kids.push(h('span', { class:'lv', 'aria-hidden':'true' }, h('b')));
+    box.append(h('button', { class:'strip' + (t.mute ? ' muted' : ''), 'data-id':t.id, 'aria-pressed':on, 'aria-label':t.name + (on ? ', pista activa: toca para ver todas las pistas' : ''), style:'--c:var(' + SECTIONS[ins.sec].v + ')', onclick:() => { if(t.id === activeId) openSheet('tracks'); else selectTrack(t.id); } }, ...kids));
   });
   box.scrollLeft = keep;
   const cur = box.querySelector('.strip[aria-pressed="true"]');
@@ -2174,10 +2250,10 @@ function refreshStrips(){
 }
 let stripLvT = 0;
 function stripLevels(tick){
-  const box = $('mStrips'); if(!box || !isPhone()) return; const els = box.children;
+  const box = $('mStrips'); if(!box || !isPhone()) return; const els = box.children; box.classList.toggle('live', tick != null);
   S.tracks.forEach((t, i) => { const el = els[i]; if(!el) return; let v = 0;
     if(tick != null && !t.mute) for(const n of t.notes){ if(tick >= n.t && tick < n.t + n.d){ v = Math.max(v, n.v); } }
-    el.lastChild.firstChild.style.width = Math.round(v / 127 * 100) + '%'; });
+    el.querySelector('.lv b').style.width = Math.round(v / 127 * 100) + '%'; });
 }
 function selectTrack(id){
   if(!byId(id)) return; const changed = id !== activeId; activeId = id; if(changed) sel.clear();
@@ -2489,7 +2565,7 @@ function storedTheme(){ return 'dark'; }
 /* ----- Herramientas y botones ----- */
 const VIEWS = ['roll', 'orq', 'circ'];
 function setView(v){
-  if(!VIEWS.includes(v)) return; V.view = v;
+  if(!VIEWS.includes(v)) return; V.view = v; document.body.dataset.view = v;
   document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
   setTimeout(refreshEmpty); scroller.scrollTop = 0; layout(); if(v === 'roll') ensureTrackVisible();
 }
@@ -2543,6 +2619,10 @@ function bindUI(){
   $('btnTrDn').onclick = () => transposeBy(-1); $('btnTrUp').onclick = () => transposeBy(1); $('btnOctDn').onclick = () => transposeBy(-12); $('btnOctUp').onclick = () => transposeBy(12);
   $('btnCresc').onclick = () => applyHairpin(60, 120); $('btnDim').onclick = () => applyHairpin(120, 60); $('btnDynClr').onclick = clearHairpins;
   document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
+  $('gridChip').onclick = e => { e.stopPropagation(); openGridPop(); };
+  document.addEventListener('pointerdown', e => { const pop = $('gridPop'); if(!pop.hidden && !e.target.closest('#gridPop,#gridChip')) pop.hidden = true; });
+  ['bpm', 'meter', 'keyRoot', 'keyScale'].forEach(id => { $(id).addEventListener('change', () => setTimeout(refreshMeta)); $(id).addEventListener('input', () => setTimeout(refreshMeta)); });
+  $('snap').addEventListener('change', () => setTimeout(refreshGridChip));
   $('btnGhost').onclick = () => { V.ghost = !V.ghost; $('btnGhost').setAttribute('aria-pressed', V.ghost); requestDraw(); };
   $('btnZoomIn').onclick = () => setZoom(V.ppt * 1.3); $('btnZoomOut').onclick = () => setZoom(V.ppt / 1.3);
   $('btnKbd').onclick = () => { V.kbd = !V.kbd; $('kbd').hidden = !V.kbd; $('btnKbd').setAttribute('aria-pressed', V.kbd); buildKeys(); layout(); };
