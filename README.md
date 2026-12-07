@@ -5,7 +5,7 @@ Boceteador orquestal que funciona en el navegador, sin instalar nada. Piano roll
 ## Qué incluye
 
 - Piano roll con lápiz, selección, borrador y mano
-- Plantilla de orquesta de 15 pistas y vista de orquesta con todas las pistas apiladas
+- Plantilla de orquesta de 15 pistas y tres vistas: piano roll, orquesta (todas las pistas apiladas) y círculo (anillos por nota de la escala, ángulo por tiempo)
 - Rangos reales por instrumento, velocidad por nota y reguladores de crescendo y diminuendo
 - Escalas resaltadas, acordes detectados, cambios de tempo y de compás, marcadores de sección
 - Teclado en pantalla y del ordenador para grabar en vivo, metrónomo y cuenta previa
@@ -36,19 +36,22 @@ Las obras se guardan en la carpeta privada de la app en tu Drive (la misma conex
 
 ## Tema
 
-La app es negra por defecto. En el menú de la obra, **Tema** permite cambiar a **Claro**.
+La app usa el tema **Noche** (azul noche, diseño H) por defecto. En el menú de la obra, **Tema** permite cambiar a **Claro**. Al abrirla aparece una breve animación de intro; un toque la salta.
 
 ## Uso en el teléfono
 
-- **Arriba:** menú de la obra (título, tempo, compás, tonalidad, cuadrícula, archivo y guía), pista activa, deshacer y rehacer.
-- **Abajo, junto al pulgar:** posición, volver al inicio (si está sonando, empieza de nuevo), reproducir, grabar y bucle.
-- **Herramientas:** Lápiz, Selección, Borrar, Edición (copiar, transponer, dinámicas, vista) y Ajustes (pista, armonía, pieza).
+- **Arriba:** menú de la obra (título, tempo, compás, tonalidad, cuadrícula, archivo y guía), título con la posición, y el selector de vista Roll, Orquesta o Círculo.
+- **Tiras de pistas:** cada pista con su color y un medidor que se enciende al sonar; tocar una la elige. Debajo, la pista activa (abre la lista) con deshacer y rehacer.
+- **Abajo, junto al pulgar:** Lápiz, Selección y Borrador; volver al inicio, grabar, bucle y reproducir.
+- **Pestañas:** Pistas (mezcla y pistas), Edición (copiar, cuantizar, dinámicas, vista, zoom, teclado), Ajustes (pista, armonía, pieza) y Exportar.
+- **Línea de reproducción:** arrástrala desde su marca en la regla de compases. Arrastrar en otra parte de la regla marca una región.
 - **Gestos en el piano roll:**
   - Un dedo dibuja, mueve y alarga notas.
   - Dos dedos desplazan la vista; pellizca para acercar o alejar.
   - Toque largo sobre una nota la agrega a la selección.
   - Doble toque sobre una nota la borra.
-- Con notas seleccionadas aparece una barra con -8va, -1, +1, +8va, Duplicar y Borrar.
+- **Vista circular:** toca un anillo para escribir y arrastra para alargar; el borde mueve la reproducción y el centro reproduce o pausa.
+- Con notas seleccionadas aparece una barra con −8ª, −, +, +8ª y, debajo, Copiar, Cortar, Pegar (en la línea de reproducción), Duplicar y Borrar.
 - Al terminar la obra aparece una tarjeta con **Escuchar de nuevo**. La guía inicial se puede volver a abrir desde el menú, en **Guía**.
 
 ## Archivos

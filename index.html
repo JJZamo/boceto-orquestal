@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Boceto Orquestal</title>
 <meta name="description" content="Boceteador orquestal con piano roll, pistas ilimitadas, mezclador y exportación a MIDI y WAV.">
-<meta name="theme-color" id="metaTheme" content="#000000">
+<meta name="theme-color" id="metaTheme" content="#0A0F1E">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Boceto">
@@ -13,44 +13,44 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" type="image/png" href="icon-192.png">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600&family=Red+Hat+Mono:wght@400;500&display=swap">
 <style>
-:root{color-scheme:dark; background:#000; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{color-scheme:dark; background:#0A0F1E; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px)}
 body{margin:0; font:14px system-ui,sans-serif}
 img{max-width:100%}
 [hidden]{display:none!important}
 /* Layout: barra superior, pistas a la izquierda, piano roll al centro, inspector a la derecha; en teléfono, piano roll a pantalla completa con barras y hojas inferiores. */
 :root{
-  /* Negro como base (60%), grafito y tinta clara (30%), azul solo para acciones y estado activo (10%) */
-  --bg:#000000; --panel:#0c0c0f; --panel2:#16161b; --ink:#f2f2f5; --ink2:#b6b6c2; --ink3:#8b8b98; --line:#24242b;
-  --accent:#8ea2ff; --accent-ink:#05081a; --accent-soft:rgba(142,162,255,.16); --accent-5:rgba(142,162,255,.06); --accent-line:rgba(142,162,255,.20);
-  --danger:#ff6b63; --ok:#4fd18b;
-  --roll:#000000; --roll-black:#060608; --roll-scale:rgba(142,162,255,.07); --roll-root:rgba(142,162,255,.17);
-  --grid-beat:#17171d; --grid-bar:#33333d; --grid-sub:#0e0e12; --key-w:#24242b; --key-b:#050507; --key-ink:#9a9aa8;
-  --c-str:#e3aa45; --c-wood:#4fc89b; --c-brass:#f08156; --c-perc:#e873a4; --c-keys:#a98ff0; --c-syn:#45c6dc;
-  --shadow:0 8px 24px rgba(0,0,0,.7), 0 2px 6px rgba(0,0,0,.6);
-  --shadow-up:0 -8px 32px rgba(0,0,0,.8);
-  --scrim:rgba(0,0,0,.6);
+  /* Diseño H, "Constelación": azul noche como base, tinta clara para acciones y estado activo; el color queda para las familias de instrumentos */
+  --bg:#0A0F1E; --panel:#111829; --panel2:#18213A; --ink:#E7ECFB; --ink2:#AEB8D4; --ink3:#8691B0; --line:#1F2A44;
+  --accent:#E7ECFB; --accent-ink:#0A0F1E; --accent-soft:rgba(231,236,251,.11); --accent-5:rgba(231,236,251,.035); --accent-line:#2A3658;
+  --danger:#FF7B72; --ok:#5ED1A8;
+  --roll:#0A0F1E; --roll-black:#0C1222; --roll-scale:rgba(231,236,251,.035); --roll-root:rgba(242,166,90,.10);
+  --grid-beat:#172038; --grid-bar:#2A3658; --grid-sub:#10172A; --key-w:#172038; --key-b:#070B16; --key-ink:#8691B0; --note-ink:#0A0F1E;
+  --c-str:#F2A65A; --c-wood:#5ED1A8; --c-brass:#F0D05E; --c-perc:#F27BA5; --c-keys:#A399F5; --c-syn:#5CC8E0;
+  --shadow:0 8px 24px rgba(2,5,14,.7), 0 2px 6px rgba(2,5,14,.6);
+  --shadow-up:0 -8px 32px rgba(2,5,14,.8);
+  --scrim:rgba(4,7,16,.66);
   color-scheme:dark;
 
-  /* Tipografía: una familia (Plex Sans, con su variante mono para cifras), 4 tamaños y 2 pesos */
-  --ui:'IBM Plex Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
-  --mono:'IBM Plex Mono',ui-monospace,Menlo,monospace;
+  /* Tipografía: Outfit para la interfaz y Red Hat Mono para cifras, 4 tamaños y 2 pesos */
+  --ui:'Outfit',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --mono:'Red Hat Mono',ui-monospace,Menlo,monospace;
   --fs-1:11px; --fs-2:13px; --fs-3:16px; --fs-4:20px;
   --fw-1:400; --fw-2:500;
 
   /* Espaciado en cuadrícula de 4 y 8 puntos */
   --s1:4px; --s2:8px; --s3:12px; --s4:16px; --s5:24px; --s6:32px;
-  --r-sm:8px; --r-md:12px; --r-lg:16px; --r-xl:24px;
+  --r-sm:8px; --r-md:10px; --r-lg:14px; --r-xl:20px;
   --ctl:32px; --tap:44px;
 }
 /* Tema claro opcional (menú de la obra > Tema > Claro) */
 :root[data-theme="light"]{
   --bg:#eceff4; --panel:#f6f7fa; --panel2:#e8ebf1; --ink:#171b26; --ink2:#454c60; --ink3:#5f667b; --line:#d3d8e2;
-  --accent:#2f4fd0; --accent-ink:#ffffff; --accent-soft:rgba(47,79,208,.12); --accent-5:rgba(47,79,208,.05); --accent-line:rgba(47,79,208,.16);
+  --accent:#1B2547; --accent-ink:#ffffff; --accent-soft:rgba(27,37,71,.10); --accent-5:rgba(27,37,71,.04); --accent-line:rgba(27,37,71,.18);
   --danger:#b8342f; --ok:#2e8a5a;
-  --roll:#fbfcfe; --roll-black:#eef0f6; --roll-scale:rgba(47,79,208,.07); --roll-root:rgba(47,79,208,.17);
-  --grid-beat:#dde1ea; --grid-bar:#aeb5c6; --grid-sub:#eceff5; --key-w:#ffffff; --key-b:#2a2f3d; --key-ink:#4a5063;
+  --roll:#fbfcfe; --roll-black:#eef0f6; --roll-scale:rgba(27,37,71,.05); --roll-root:rgba(214,122,40,.14);
+  --grid-beat:#dde1ea; --grid-bar:#aeb5c6; --grid-sub:#eceff5; --key-w:#ffffff; --key-b:#2a2f3d; --key-ink:#4a5063; --note-ink:#ffffff;
   --c-str:#b9801a; --c-wood:#2f8f6a; --c-brass:#c4582f; --c-perc:#b84a79; --c-keys:#7b5cb8; --c-syn:#1f93a6;
   --shadow:0 8px 24px rgba(47,79,208,.10), 0 2px 6px rgba(47,79,208,.06);
   --shadow-up:0 -8px 32px rgba(47,79,208,.14);
@@ -92,7 +92,7 @@ h2{margin:0; font:var(--fw-2) var(--fs-1)/1 var(--ui); letter-spacing:.12em; tex
 .ib svg{width:16px; height:16px; fill:currentColor; flex:none}
 .ib[data-ic]{padding:0}
 .ib[aria-pressed="true"],.ib.on{background:var(--accent-soft); border-color:var(--accent); color:var(--accent)}
-.ib.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:inset 0 1px 0 rgba(255,255,255,.28), 0 2px 8px var(--accent-line)}
+.ib.primary{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:none}
 .ib.rec[aria-pressed="true"]{background:var(--danger); border-color:var(--danger); color:#fff}
 .ib:disabled{opacity:.4; cursor:default; transform:none}
 .sep{width:1px; height:20px; background:var(--line); margin:0 var(--s1)}
@@ -184,7 +184,7 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 .btn{height:var(--ctl); padding:0 var(--s3); border-radius:var(--r-sm); border:1px solid var(--accent-line); background:var(--accent-5); color:var(--ink); font-size:var(--fs-2); transition:transform .08s ease, border-color .15s ease}
 .btn:hover{border-color:var(--ink3)}
 .btn.danger{color:var(--danger)}
-.btn.pri{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:inset 0 1px 0 rgba(255,255,255,.28)}
+.btn.pri{background:var(--accent); color:var(--accent-ink); border-color:var(--accent); box-shadow:none}
 .btn:disabled{opacity:.45; cursor:default; transform:none}
 .note-txt{font-size:var(--fs-1); color:var(--ink3); margin:0; line-height:1.5}
 .rng-hint{font-size:var(--fs-1); color:var(--ink3); font-family:var(--mono)}
@@ -206,7 +206,7 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 .login-mark i{display:block; height:10px; border-radius:3px; background:var(--c)}
 .login-t{margin:var(--s2) 0 0; font:var(--fw-2) var(--fs-4)/1.2 var(--ui)}
 .login-p{margin:0; color:var(--ink2); font-size:var(--fs-2); line-height:1.5; max-width:30ch}
-.login-go{width:100%; height:48px; margin-top:var(--s2); display:flex; align-items:center; justify-content:center; gap:var(--s3); border-radius:var(--r-md); border:0; background:var(--accent); color:var(--accent-ink); font-size:var(--fs-3); font-weight:var(--fw-2); box-shadow:inset 0 1px 0 rgba(255,255,255,.28); transition:transform .08s ease, opacity .15s ease}
+.login-go{width:100%; height:48px; margin-top:var(--s2); display:flex; align-items:center; justify-content:center; gap:var(--s3); border-radius:var(--r-md); border:0; background:var(--accent); color:var(--accent-ink); font-size:var(--fs-3); font-weight:var(--fw-2); box-shadow:none; transition:transform .08s ease, opacity .15s ease}
 .login-go:active{transform:scale(.97)} .login-go:disabled{opacity:.55; cursor:default; transform:none}
 .login-go svg{width:20px; height:20px; fill:currentColor}
 .login-note{margin:0; min-height:1.4em; font-size:var(--fs-1); color:var(--ink3)}
@@ -258,49 +258,78 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 }
 
 /* Elementos solo para teléfono: ocultos en pantallas amplias */
-.mtop,.mdock,.sh-head,.sh-close,.selbar,.sheet-bg{display:none}
+.mtop,.mdock,.mstrips,.mrow,.sh-head,.sh-close,.selbar,.sheet-bg{display:none}
 
 @media (max-width:760px){
   /* La app ocupa exactamente la pantalla: el piano roll se queda con todo el alto libre */
-  body{padding-block:var(--s2) 0; overflow:hidden}
+  body{padding-block:var(--s2) 0; padding-inline:env(safe-area-inset-left, 0px) env(safe-area-inset-right, 0px); overflow:hidden}
   #app{min-height:0; height:100%; gap:var(--s2); overflow:hidden; overflow:clip}
   .work{display:flex; flex-direction:column; flex:1; min-height:0}
-  .stage{flex:1; min-height:0; border-radius:var(--r-md)}
-  .roll-wrap{flex:1; min-height:0; height:auto; border-radius:var(--r-md) var(--r-md) 0 0}
+  .stage{flex:1; min-height:0; border-radius:0; border-inline:0}
+  .roll-wrap{flex:1; min-height:0; height:auto; border-radius:0}
   .kbd{height:120px}
   .ib,.btn,.fields input,.fields select,.insp select,.insp input[type=text],.insp input[type=number]{height:var(--tap); font-size:var(--fs-3)}
   .ib{font-size:var(--fs-2)}
   .ib[data-ic]{width:var(--tap)}
 
-  /* Barra superior: una fila, solo contexto */
-  .mtop{display:flex; align-items:center; gap:var(--s2); flex:none; min-width:0}
+  /* Barra superior: menú, título con posición y vista (diseño H) */
+  .mtop{display:flex; align-items:center; gap:var(--s2); flex:none; min-width:0; padding-inline:12px}
   .mtop .ib{flex:none}
-  .mtrack{flex:1; min-width:0; height:var(--tap); display:flex; align-items:center; gap:var(--s2); padding:0 var(--s3); border-radius:var(--r-md); border:1px solid var(--line); background:var(--panel); color:var(--ink); font-size:var(--fs-3); font-weight:var(--fw-2); text-align:left; box-shadow:var(--shadow)}
-  .mtrack .dot{flex:none; width:12px; height:12px; border-radius:4px; background:var(--accent)}
-  .mtrack .nm{flex:1; min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mhead{flex:1; min-width:0; display:grid; gap:3px}
+  .mtitle{font:600 var(--fs-3)/1.15 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mpos{font-size:var(--fs-1); color:var(--ink3); white-space:nowrap}
+  .vseg{flex:none} .vseg button{height:40px; padding:0 9px; font-size:12px}
+  .mtools button[aria-pressed="true"],.vseg button[aria-pressed="true"]{background:var(--accent); color:var(--accent-ink); box-shadow:none}
+
+  /* Tiras de pista con medidor: tocar elige la pista */
+  .mstrips{display:flex; gap:6px; flex:none; overflow-x:auto; scrollbar-width:none; padding-inline:12px; scroll-padding-inline:12px}
+  .mstrips::-webkit-scrollbar{display:none}
+  .strip{flex:none; min-width:68px; max-width:116px; height:48px; display:grid; align-content:space-between; padding:8px; border-radius:var(--r-sm); border:1px solid var(--line); background:var(--panel); color:var(--ink2); text-align:left}
+  .strip .nm{display:flex; align-items:center; gap:6px; font:var(--fw-2) var(--fs-2)/1 var(--ui); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .strip .nm i{flex:none; width:6px; height:6px; border-radius:3px; background:var(--c)}
+  .strip .lv{display:block; height:4px; border-radius:2px; background:var(--bg); overflow:hidden}
+  .strip .lv b{display:block; height:100%; width:0; background:var(--c); transition:width .08s linear}
+  .strip[aria-pressed="true"]{background:var(--panel2); border-color:var(--accent-line); color:var(--ink)}
+  .strip.muted{opacity:.45}
+
+  /* Pista activa (abre la lista) con deshacer y rehacer */
+  .mrow{display:flex; align-items:center; gap:2px; flex:none; margin-top:-4px; margin-bottom:-4px; padding-inline:8px 4px}
+  .mtrack{flex:1; min-width:0; height:var(--tap); display:flex; align-items:center; gap:var(--s2); padding:0 var(--s1); border:0; background:none; color:var(--ink); text-align:left}
+  .mtrack .dot{flex:none; width:8px; height:8px; border-radius:4px}
+  .mtrack .nm{flex:none; max-width:55%; font:var(--fw-2) var(--fs-1)/1 var(--ui); letter-spacing:.08em; text-transform:uppercase; color:var(--ink2); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .mtrack .sub{flex:1; min-width:0; font-size:var(--fs-1); color:var(--ink3); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
   .mtrack .car{flex:none; color:var(--ink3); font-size:var(--fs-1)}
+  .mrow .ib{border:0; background:none}
 
-  /* Dock inferior en la zona del pulgar: transporte y herramientas */
-  .mdock{display:grid; gap:var(--s1); flex:none; margin-bottom:var(--s2); padding:var(--s2) var(--s1) var(--s1); border:1px solid var(--line); border-radius:var(--r-lg); background:var(--panel); box-shadow:var(--shadow-up)}
-  .mtrans{display:grid; grid-template-columns:1fr auto auto auto 1fr; align-items:center; gap:var(--s3); padding:0 var(--s2)}
-  .mpos{justify-self:start; font-size:var(--fs-1); color:var(--ink2); white-space:nowrap}
-  .mtrans .ib{border-radius:50%}
-  .mtrans #mPlay{width:56px; height:56px; min-width:56px}
+  /* Barra inferior: herramientas y transporte en la zona del pulgar, y pestañas de paneles */
+  .mdock{display:grid; flex:none; padding:var(--s2) 12px 0; border-top:1px solid var(--line); background:var(--panel)}
+  .mtrans{display:flex; align-items:center; gap:2px; padding-bottom:var(--s2)}
+  .mfill{flex:1}
+  .mtools{flex:none} .mtools button{width:44px; height:44px; display:grid; place-items:center; padding:0}
+  .mtools span{display:flex} .mtools svg{width:20px; height:20px; fill:currentColor}
+  .mtrans > .ib{width:44px; height:44px; border:0; background:none; border-radius:50%}
+  .mtrans #mPlay{width:52px; height:52px; min-width:52px; margin-left:var(--s1); background:var(--accent); color:var(--accent-ink)}
   .mtrans #mPlay svg{width:22px; height:22px}
-  .mtrans #mLoop{justify-self:end}
-  .mbot{display:flex; gap:2px}
-  .mbot button{flex:1; min-width:0; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:var(--s1); padding:var(--s1) 0; border:0; border-radius:var(--r-md); background:none; color:var(--ink2); font-size:var(--fs-1); font-weight:var(--fw-2); transition:background-color .15s ease, color .15s ease}
+  .mtrans > .ib[aria-pressed="true"]:not(.rec){background:var(--accent-soft); color:var(--ink)}
+  .mtrans > .ib.rec{color:var(--danger)} .mtrans > .ib.rec[aria-pressed="true"]{color:#fff}
+  .mbot{display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); border-top:1px solid var(--line); margin-inline:-12px}
+  .mbot button{min-width:0; min-height:52px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; margin-top:-1px; border:0; border-top:2px solid transparent; background:none; color:var(--ink3); font-size:var(--fs-1); font-weight:var(--fw-2); transition:color .15s ease}
   .mbot button span{display:flex}
-  .mbot svg{width:22px; height:22px; fill:currentColor}
-  .mbot button[aria-pressed="true"]{color:var(--accent); background:var(--accent-soft)}
-  .mbot button:active{transform:scale(.96)}
+  .mbot svg{width:20px; height:20px; fill:currentColor}
+  .mbot button[aria-pressed="true"]{color:var(--ink); border-top-color:var(--ink)}
 
-  /* Barra de selección, encima del dock */
-  .selbar:not([hidden]){display:flex; align-items:center; gap:var(--s1); padding:var(--s2); overflow-x:auto; border-top:1px solid var(--line); background:var(--panel); scrollbar-width:none; border-radius:0 0 var(--r-md) var(--r-md)}
-  .selbar .ib{flex:none}
-  .selcount{flex:none; font-size:var(--fs-1); color:var(--ink2); padding:0 var(--s1); white-space:nowrap}
+  /* Barra de selección: transponer arriba; copiar, cortar, pegar, duplicar y borrar abajo */
+  .selbar:not([hidden]){display:grid; gap:2px; padding:var(--s1) 12px 2px; border-top:1px solid var(--line); background:var(--panel)}
+  .selrow{display:flex; align-items:center; gap:6px}
+  .selrow .ib{flex:none; min-width:52px; height:44px; font-size:var(--fs-3); font-weight:600; background:none}
+  .selcount{flex:1; min-width:0; padding:0 var(--s1); font-size:var(--fs-2); color:var(--ink); white-space:nowrap; overflow:hidden; text-overflow:ellipsis}
+  .selacts{border-top:1px solid var(--line); padding-top:2px; gap:0}
+  .selacts button{flex:1; min-width:0; height:48px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px; border:0; border-radius:var(--r-sm); background:none; color:var(--ink); font-size:10px; font-weight:var(--fw-2)}
+  .selacts span{display:flex} .selacts svg{width:18px; height:18px; fill:currentColor}
+  .selacts button:disabled{opacity:.35}
 
-  .endcard{bottom:calc(150px + env(safe-area-inset-bottom, 0px))}
+  .endcard{bottom:calc(132px + env(safe-area-inset-bottom, 0px))}
+  #toast{bottom:calc(140px + env(safe-area-inset-bottom, 0px))}
 
   /* Hojas inferiores: Obra, Pistas, Herramientas y Ajustes */
   .top,.tracks,.tools,.insp{
@@ -332,8 +361,8 @@ input[type=range]{accent-color:var(--accent); min-width:0}
   .top .fields label[for="keyRoot"]{grid-column:1 / -1}
   .top .fields select,.top .fields input{width:100%}
   .theme{flex-direction:column; align-items:stretch; gap:var(--s1)}
-  .seg{display:flex}
-  .seg button{flex:1; height:40px; font-size:var(--fs-2)}
+  .top .seg{display:flex}
+  .top .seg button{flex:1; height:40px; font-size:var(--fs-2)}
   .drive-acts .ib{flex:1 1 auto}
   .wk{grid-template-columns:minmax(0,1fr) auto}
   .wk .del{grid-column:1 / -1; justify-self:start}
@@ -373,20 +402,54 @@ input[type=range]{accent-color:var(--accent); min-width:0}
 /* Ajustes para iPhone: el dock llega al borde inferior y su relleno cubre la barra de inicio */
 @media (max-width:760px){
   :root{padding-bottom:0}
-  .mdock{margin-bottom:0; border-bottom:0; border-radius:var(--r-lg) var(--r-lg) 0 0; padding-bottom:calc(var(--s1) + env(safe-area-inset-bottom, 0px))}
+  .mdock{margin-bottom:0; padding-bottom:env(safe-area-inset-bottom, 0px)}
 }
 /* App instalada: margen extra bajo la barra de estado para que nada quede bajo su difuminado */
 @media (display-mode: standalone) and (max-width:760px){ body{padding-top:var(--s4)} }
 /* Ajustes para iPhone */
 body{-webkit-text-size-adjust:100%; touch-action:manipulation}
 @media (pointer:coarse){ input,select{font-size:16px !important} .ib,.btn{min-height:36px} }
+/* Intro: los anillos de las familias se dibujan, la línea de reproducción da una vuelta y aparece el nombre */
+.splash{position:fixed; inset:0; z-index:90; display:grid; place-content:center; justify-items:center; gap:var(--s4); background:#0A0F1E; color:#E7ECFB; transition:opacity .45s ease, visibility 0s linear .45s; cursor:pointer}
+.splash.out{opacity:0; visibility:hidden}
+.splash svg{width:184px; height:184px; overflow:visible}
+.sp-ring{fill:none; stroke:#1F2A44; stroke-width:1; opacity:0; animation:sp-fade .5s ease .05s forwards}
+.sp-arc{fill:none; stroke-width:7; stroke-linecap:round; stroke-dasharray:0 100; transform-origin:100px 100px; animation:sp-draw 1s cubic-bezier(.3,.7,.2,1) forwards}
+.sp-hand{transform-origin:100px 100px; animation:sp-turn 1.7s cubic-bezier(.45,0,.25,1) .15s both}
+.sp-hub{fill:#111829; stroke:#2A3658; stroke-width:1}
+.sp-word{font:600 28px/1.1 'Outfit',system-ui,sans-serif; letter-spacing:-.01em; opacity:0; animation:sp-rise .6s cubic-bezier(.2,1,.3,1) .75s forwards}
+.sp-sub{margin-top:-8px; font:400 13px/1 'Red Hat Mono',ui-monospace,monospace; color:#8691B0; opacity:0; animation:sp-rise .6s cubic-bezier(.2,1,.3,1) .95s forwards}
+@keyframes sp-draw{to{stroke-dasharray:var(--l) 100}}
+@keyframes sp-turn{from{transform:rotate(0)} to{transform:rotate(360deg)}}
+@keyframes sp-fade{to{opacity:1}}
+@keyframes sp-rise{from{opacity:0; transform:translateY(10px)} to{opacity:1; transform:none}}
+@media (prefers-reduced-motion:reduce){ .sp-ring,.sp-arc,.sp-hand,.sp-word,.sp-sub{animation:none; opacity:1} .sp-arc{stroke-dasharray:var(--l) 100} .splash{transition:none} }
 </style>
 </head>
 <body>
+<div id="splash" class="splash" role="presentation"><svg viewBox="0 0 200 200" aria-hidden="true"><circle class="sp-ring" cx="100" cy="100" r="88"/><circle class="sp-ring" cx="100" cy="100" r="74"/><circle class="sp-ring" cx="100" cy="100" r="60"/><circle class="sp-ring" cx="100" cy="100" r="46"/><circle class="sp-ring" cx="100" cy="100" r="32"/><circle class="sp-arc" cx="100" cy="100" r="88" pathLength="100" style="stroke:#F2A65A; --l:38; transform:rotate(-70deg); animation-delay:0.1s"/><circle class="sp-arc" cx="100" cy="100" r="74" pathLength="100" style="stroke:#5ED1A8; --l:26; transform:rotate(40deg); animation-delay:0.22s"/><circle class="sp-arc" cx="100" cy="100" r="60" pathLength="100" style="stroke:#F0D05E; --l:30; transform:rotate(160deg); animation-delay:0.34s"/><circle class="sp-arc" cx="100" cy="100" r="46" pathLength="100" style="stroke:#F27BA5; --l:20; transform:rotate(250deg); animation-delay:0.46s"/><circle class="sp-arc" cx="100" cy="100" r="32" pathLength="100" style="stroke:#A399F5; --l:34; transform:rotate(320deg); animation-delay:0.58s"/><g class="sp-hand"><line x1="100" y1="100" x2="100" y2="4" stroke="#E7ECFB" stroke-width="2"/><circle cx="100" cy="4" r="5" fill="#E7ECFB"/></g><circle class="sp-hub" cx="100" cy="100" r="20"/></svg><div class="sp-word">Boceto Orquestal</div><div class="sp-sub">bocetos para orquesta</div></div>
+<script>
+(function(){
+  var sp = document.getElementById('splash'); if(!sp) return;
+  var calm = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches, done = false;
+  function out(){ if(done) return; done = true; sp.classList.add('out'); setTimeout(function(){ if(sp.parentNode) sp.parentNode.removeChild(sp); }, 500); }
+  sp.addEventListener('pointerdown', out);
+  setTimeout(out, calm ? 700 : 2300);
+})();
+</script>
 <div id="app">
   <div class="mtop" aria-label="Barra principal">
     <button id="mMenu" class="ib mmenu" aria-label="Obra: título, tempo, tonalidad, cuadrícula, archivo y Drive"><span data-ic="menu"></span><i id="cloudDot" class="cloud-dot" hidden></i></button>
-    <button id="mTrack" class="mtrack" aria-label="Cambiar de pista"><i class="dot"></i><span class="nm"></span><span class="car" aria-hidden="true">▾</span></button>
+    <div class="mhead"><b id="mTitle" class="mtitle"></b><span id="mPos" class="mpos mono" aria-live="off">1·1 0:00</span></div>
+    <div class="seg vseg" role="group" aria-label="Vista">
+      <button data-view="roll" aria-pressed="true">Roll</button>
+      <button data-view="orq" aria-pressed="false">Orquesta</button>
+      <button data-view="circ" aria-pressed="false">Círculo</button>
+    </div>
+  </div>
+  <div id="mStrips" class="mstrips" role="group" aria-label="Pistas"></div>
+  <div class="mrow">
+    <button id="mTrack" class="mtrack" aria-label="Cambiar de pista"><i class="dot"></i><span class="nm"></span><span class="sub"></span><span class="car" aria-hidden="true">▾</span></button>
     <button id="mUndo" class="ib" data-ic="undo" aria-label="Deshacer"></button>
     <button id="mRedo" class="ib" data-ic="redo" aria-label="Rehacer"></button>
   </div>
@@ -416,7 +479,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
     <div class="theme" role="group" aria-labelledby="themeL">
       <span id="themeL" class="theme-l">Tema</span>
       <div class="seg">
-        <button data-theme-set="dark" aria-pressed="true">Negro</button>
+        <button data-theme-set="dark" aria-pressed="true">Noche</button>
         <button data-theme-set="light" aria-pressed="false">Claro</button>
       </div>
     </div>
@@ -439,7 +502,7 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
       <input id="fileIn" type="file" accept=".json,.mid,.midi,audio/midi,application/json" hidden>
     </div>
     <span id="status" class="status" role="status">Listo</span>
-    <span class="status">Versión 8 · inicio de sesión</span>
+    <span class="status">Versión 9 · diseño H</span>
   </header>
 
   <main class="work">
@@ -490,7 +553,11 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
         </div>
         <span class="sep"></span>
         <div class="grp" role="group" aria-label="Vista">
-          <button id="btnView" class="ib txt" aria-pressed="false" title="Alternar entre piano roll y vista de orquesta (V)">Orquesta</button>
+          <div class="seg vseg" role="group" aria-label="Vista" title="Piano roll, orquesta o círculo (V)">
+            <button data-view="roll" aria-pressed="true">Piano roll</button>
+            <button data-view="orq" aria-pressed="false">Orquesta</button>
+            <button data-view="circ" aria-pressed="false">Círculo</button>
+          </div>
           <button id="btnGhost" class="ib txt" aria-pressed="true" title="Mostrar las notas de las otras pistas">Otras pistas</button>
           <button id="btnZoomOut" class="ib" data-ic="zout" title="Alejar (Ctrl + rueda)" aria-label="Alejar"></button>
           <button id="btnZoomIn" class="ib" data-ic="zin" title="Acercar (Ctrl + rueda)" aria-label="Acercar"></button>
@@ -505,14 +572,21 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
         <div id="scroller" class="scroller"><div id="sizer" class="sizer"><canvas id="roll" aria-label="Piano roll: cuadrícula de notas"></canvas></div></div>
       </div>
       <div id="selBar" class="selbar" role="toolbar" aria-label="Notas seleccionadas" hidden>
-        <span id="selCount" class="selcount"></span>
-        <button class="ib txt" data-sel="oct-">-8va</button>
-        <button class="ib txt" data-sel="dn">-1</button>
-        <button class="ib txt" data-sel="up">+1</button>
-        <button class="ib txt" data-sel="oct+">+8va</button>
-        <button class="ib txt" data-sel="dup">Duplicar</button>
-        <button class="ib txt" data-sel="del">Borrar</button>
-        <button class="ib" data-sel="clear" data-ic="close" aria-label="Quitar selección"></button>
+        <div class="selrow">
+          <span id="selCount" class="selcount mono"></span>
+          <button class="ib txt" data-sel="oct-" aria-label="Bajar una octava">−8ª</button>
+          <button class="ib txt" data-sel="dn" aria-label="Bajar un semitono">−</button>
+          <button class="ib txt" data-sel="up" aria-label="Subir un semitono">+</button>
+          <button class="ib txt" data-sel="oct+" aria-label="Subir una octava">+8ª</button>
+        </div>
+        <div class="selrow selacts">
+          <button data-sel="copy"><span data-ic="copy"></span>Copiar</button>
+          <button data-sel="cut"><span data-ic="cut"></span>Cortar</button>
+          <button data-sel="paste"><span data-ic="paste"></span>Pegar</button>
+          <button data-sel="dup"><span data-ic="dup"></span>Duplicar</button>
+          <button data-sel="del"><span data-ic="trash"></span>Borrar</button>
+          <button data-sel="clear" aria-label="Quitar selección"><span data-ic="close"></span>Listo</button>
+        </div>
       </div>
       <div id="kbd" class="kbd" hidden></div>
     </section>
@@ -595,19 +669,23 @@ body{-webkit-text-size-adjust:100%; touch-action:manipulation}
   </main>
 
   <div class="mdock">
-  <div class="mtrans" role="group" aria-label="Transporte">
-    <span id="mPos" class="mpos mono" aria-live="off">1·1 0:00</span>
+  <div class="mtrans" role="group" aria-label="Herramientas y transporte">
+    <div class="seg mtools" role="group" aria-label="Herramienta">
+      <button data-tool="pencil" aria-label="Lápiz"><span data-ic="pencil"></span></button>
+      <button data-tool="select" aria-label="Selección"><span data-ic="select"></span></button>
+      <button data-tool="erase" aria-label="Borrador"><span data-ic="erase"></span></button>
+    </div>
+    <span class="mfill"></span>
     <button id="mStart" class="ib" data-ic="start" aria-label="Volver al inicio"></button>
-    <button id="mPlay" class="ib primary" data-ic="play" aria-label="Reproducir"></button>
     <button id="mRec" class="ib rec" data-ic="rec" aria-label="Grabar" aria-pressed="false"></button>
     <button id="mLoop" class="ib" data-ic="loop" aria-label="Bucle" aria-pressed="false"></button>
+    <button id="mPlay" class="ib primary" data-ic="play" aria-label="Reproducir"></button>
   </div>
-  <nav class="mbot" aria-label="Herramientas">
-    <button data-tool="pencil" aria-label="Lápiz"><span data-ic="pencil"></span>Lápiz</button>
-    <button data-tool="select" aria-label="Selección"><span data-ic="select"></span>Selección</button>
-    <button data-tool="erase" aria-label="Borrador"><span data-ic="erase"></span>Borrar</button>
+  <nav class="mbot" aria-label="Paneles">
+    <button id="mTracks" aria-label="Pistas y mezcla"><span data-ic="tracks"></span>Pistas</button>
     <button id="mEdit" aria-label="Edición"><span data-ic="edit"></span>Edición</button>
     <button id="mSet" aria-label="Ajustes"><span data-ic="gear"></span>Ajustes</button>
+    <button id="mExport" aria-label="Exportar"><span data-ic="export"></span>Exportar</button>
   </nav>
   </div>
   <div id="sheetBg" class="sheet-bg"></div>
@@ -1515,7 +1593,8 @@ function importFile(file){
 }
 /* ===== Piano roll: geometría y dibujo en canvas ===== */
 const cv = $('roll'), g2 = cv.getContext('2d'), scroller = $('scroller'), sizer = $('sizer');
-let KEYW = 60; const RULER_H = 22, MARK_H = 16, CHORD_H = 17, HDR = RULER_H + MARK_H + CHORD_H, VEL_H = 88, LANE_H = 46, PITCH_N = PITCH_HI - PITCH_LO + 1;
+let KEYW = 60, RULER_H = 22; const MARK_H = 16, CHORD_H = 17, VEL_H = 88, LANE_H = 46, PITCH_N = PITCH_HI - PITCH_LO + 1;
+let HDR = RULER_H + MARK_H + CHORD_H;
 const DRUMS = { 36:'Bombo', 38:'Caja', 42:'Charles', 47:'Tom', 49:'Platillo', 54:'Pandereta', 81:'Triángulo' };
 let PAL = {};
 let vw = 0, vh = 0, sx = 0, sy = 0;
@@ -1524,7 +1603,7 @@ function readPalette(){
   const cs = getComputedStyle(document.documentElement), v = n => cs.getPropertyValue(n).trim();
   PAL = { roll:v('--roll'), black:v('--roll-black'), scale:v('--roll-scale'), root:v('--roll-root'), beat:v('--grid-beat'), bar:v('--grid-bar'), sub:v('--grid-sub'),
     keyW:v('--key-w'), keyB:v('--key-b'), keyInk:v('--key-ink'), ink:v('--ink'), ink2:v('--ink2'), ink3:v('--ink3'), panel:v('--panel'), panel2:v('--panel2'), line:v('--line'),
-    accent:v('--accent'), soft:v('--accent-soft'), danger:v('--danger'), sec:{} };
+    accent:v('--accent'), soft:v('--accent-soft'), danger:v('--danger'), noteInk:v('--note-ink'), sec:{} };
   for(const k in SECTIONS) PAL.sec[k] = v(SECTIONS[k].v);
 }
 const trkColor = t => PAL.sec[instOf(t).sec];
@@ -1537,27 +1616,28 @@ const yPitch = y => PITCH_HI - Math.floor((y - HDR + sy) / V.rowH);
 
 function requestDraw(){ if(redrawReq) return; redrawReq = true; requestAnimationFrame(() => { redrawReq = false; draw(); }); }
 function layout(){
-  KEYW = isPhone() ? 44 : 60;
+  KEYW = isPhone() ? 44 : 60; RULER_H = isCoarse() ? 30 : 22; HDR = RULER_H + MARK_H + CHORD_H;
   const w = scroller.clientWidth, h = scroller.clientHeight; if(!w || !h) return;
   const dpr = window.devicePixelRatio || 1;
   if(w !== vw || h !== vh || cv.width !== Math.round(w * dpr)){ vw = w; vh = h; cv.width = Math.round(w * dpr); cv.height = Math.round(h * dpr); cv.style.width = w + 'px'; cv.style.height = h + 'px'; }
-  const cw = KEYW + (endTick() + 16 * PPQ) * V.ppt, ch = V.view === 'roll' ? PITCH_N * V.rowH + HDR + velH() : HDR + S.tracks.length * LANE_H + 14;
+  const circ = V.view === 'circ', cw = circ ? w : KEYW + (endTick() + 16 * PPQ) * V.ppt, ch = circ ? h : V.view === 'roll' ? PITCH_N * V.rowH + HDR + velH() : HDR + S.tracks.length * LANE_H + 14;
   sizer.style.width = Math.max(w, cw) + 'px'; sizer.style.height = Math.max(h, ch) + 'px';
   requestDraw();
 }
-function txt(s, x, y, color, font, align){ g2.fillStyle = color; g2.font = font || '11px "IBM Plex Sans", system-ui, sans-serif'; g2.textAlign = align || 'left'; g2.textBaseline = 'middle'; g2.fillText(s, x, y); }
-const MONO = '11px "IBM Plex Mono", ui-monospace, monospace';
+function txt(s, x, y, color, font, align){ g2.fillStyle = color; g2.font = font || '11px "Outfit", system-ui, sans-serif'; g2.textAlign = align || 'left'; g2.textBaseline = 'middle'; g2.fillText(s, x, y); }
+const MONO = '11px "Red Hat Mono", ui-monospace, monospace';
 
 function draw(){
   if(!S || !vw) return;
   sx = scroller.scrollLeft; sy = scroller.scrollTop;
   const dpr = window.devicePixelRatio || 1; g2.setTransform(dpr, 0, 0, dpr, 0, 0);
   g2.fillStyle = PAL.roll; g2.fillRect(0, 0, vw, vh);
+  if(V.view === 'circ'){ drawCircle(); return; }
   if(V.view === 'roll') drawRoll(); else drawOrchestra();
   drawHeader();
   const tick = T.playing ? playingTick() : curTick, px = tickX(tick);
   g2.save(); g2.beginPath(); g2.rect(KEYW, 0, vw - KEYW, vh); g2.clip();
-  if(px >= KEYW - 1 && px <= vw){ g2.strokeStyle = PAL.accent; g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(px, 0); g2.lineTo(px, vh); g2.stroke(); g2.fillStyle = PAL.accent; g2.beginPath(); g2.moveTo(px - 5, 0); g2.lineTo(px + 5, 0); g2.lineTo(px, 8); g2.closePath(); g2.fill(); }
+  if(px >= KEYW - 1 && px <= vw){ g2.strokeStyle = PAL.accent; g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(px, 0); g2.lineTo(px, vh); g2.stroke(); g2.fillStyle = PAL.accent; const hw = isCoarse() ? 8 : 5; g2.beginPath(); g2.moveTo(px - hw, 0); g2.lineTo(px + hw, 0); g2.lineTo(px + hw, RULER_H - 12); g2.lineTo(px, RULER_H - 4); g2.lineTo(px - hw, RULER_H - 12); g2.closePath(); g2.fill(); }
   g2.restore();
 }
 function gridLines(y0, y1, withSub){
@@ -1606,7 +1686,7 @@ function drawRoll(){
     const r = noteRect(n), s = sel.has(n.id), out = n.p < ins.lo || n.p > ins.hi;
     g2.globalAlpha = 0.5 + 0.5 * n.v / 127; g2.fillStyle = col; g2.fillRect(r.x, r.y + 1, r.w, r.h - 2); g2.globalAlpha = 1;
     g2.lineWidth = s ? 2 : 1; g2.strokeStyle = out ? PAL.danger : s ? PAL.ink : col; g2.strokeRect(r.x + 0.5, r.y + 1.5, r.w - 1, r.h - 3);
-    if(showLbl && r.w > 30) txt(pitchName(n.p), r.x + 4, r.y + r.h / 2 + 0.5, '#fff', MONO);
+    if(showLbl && r.w > 30) txt(pitchName(n.p), r.x + 4, r.y + r.h / 2 + 0.5, PAL.noteInk, MONO);
   }
   if(drag && drag.mode === 'box'){ g2.fillStyle = PAL.soft; g2.strokeStyle = PAL.accent; g2.lineWidth = 1; const b = drag.box; g2.fillRect(b.x, b.y, b.w, b.h); g2.strokeRect(b.x + 0.5, b.y + 0.5, b.w, b.h); }
   g2.restore();
@@ -1630,7 +1710,7 @@ function drawKeys(act, ins, nh, r0, r1){
 }
 function drawVelocity(act, col, y0){
   g2.fillStyle = PAL.panel; g2.fillRect(0, y0, vw, VEL_H); g2.strokeStyle = PAL.line; g2.beginPath(); g2.moveTo(0, y0 + 0.5); g2.lineTo(vw, y0 + 0.5); g2.stroke();
-  txt('Velocidad', 8, y0 + 14, PAL.ink3, '11px "IBM Plex Sans", sans-serif'); txt('y reguladores', 8, y0 + 28, PAL.ink3, '11px "IBM Plex Sans", sans-serif');
+  txt('Velocidad', 8, y0 + 14, PAL.ink3, '11px "Outfit", sans-serif'); txt('y reguladores', 8, y0 + 28, PAL.ink3, '11px "Outfit", sans-serif');
   const H = VEL_H - 16, base = y0 + VEL_H - 4;
   g2.save(); g2.beginPath(); g2.rect(KEYW, y0 + 1, vw - KEYW, VEL_H - 1); g2.clip();
   g2.strokeStyle = PAL.sub; g2.lineWidth = 1; for(const f of [0.25, 0.5, 0.75]){ const y = Math.round(base - H * f) + 0.5; g2.beginPath(); g2.moveTo(KEYW, y); g2.lineTo(vw, y); g2.stroke(); }
@@ -1638,7 +1718,7 @@ function drawVelocity(act, col, y0){
     const xa = tickX(h.t0), xb = tickX(h.t1), ha = H * clamp(h.a / 160, 0, 1), hb = H * clamp(h.b / 160, 0, 1);
     g2.fillStyle = PAL.soft; g2.beginPath(); g2.moveTo(xa, base); g2.lineTo(xa, base - ha); g2.lineTo(xb, base - hb); g2.lineTo(xb, base); g2.closePath(); g2.fill();
     g2.strokeStyle = PAL.accent; g2.lineWidth = 1.5; g2.beginPath(); g2.moveTo(xa, base - ha); g2.lineTo(xb, base - hb); g2.stroke();
-    txt(h.b > h.a ? 'cresc.' : 'dim.', xa + 4, base - H - 2, PAL.accent, 'italic 11px "IBM Plex Sans", sans-serif');
+    txt(h.b > h.a ? 'cresc.' : 'dim.', xa + 4, base - H - 2, PAL.accent, 'italic 11px "Outfit", sans-serif');
   }
   const tmin = xTick(KEYW) - 2, tmax = xTick(vw) + 2;
   for(const n of act.notes){
@@ -1655,7 +1735,7 @@ function drawOrchestra(){
     g2.fillStyle = act ? PAL.soft : (i % 2 ? PAL.black : PAL.roll); g2.fillRect(KEYW, y, vw - KEYW, LANE_H);
     g2.fillStyle = PAL.panel; g2.fillRect(0, y, KEYW, LANE_H); g2.fillStyle = col; g2.fillRect(0, y, 4, LANE_H);
     g2.save(); g2.beginPath(); g2.rect(5, y, KEYW - 6, LANE_H); g2.clip();
-    txt(t.name, 9, y + 14, t.mute ? PAL.ink3 : PAL.ink, '500 11px "IBM Plex Sans", sans-serif'); txt(t.solo ? 'solo' : t.mute ? 'silencio' : '', 9, y + 30, PAL.ink3, '11px "IBM Plex Sans", sans-serif'); g2.restore();
+    txt(t.name, 9, y + 14, t.mute ? PAL.ink3 : PAL.ink, '500 11px "Outfit", sans-serif'); txt(t.solo ? 'solo' : t.mute ? 'silencio' : '', 9, y + 30, PAL.ink3, '11px "Outfit", sans-serif'); g2.restore();
     g2.strokeStyle = PAL.line; g2.beginPath(); g2.moveTo(0, y + LANE_H - 0.5); g2.lineTo(vw, y + LANE_H - 0.5); g2.stroke();
     let lo = 127, hi = 0; for(const n of t.notes){ if(n.p < lo) lo = n.p; if(n.p > hi) hi = n.p; }
     if(lo > hi){ lo = ins.lo; hi = ins.hi; } lo -= 1; hi += 1; if(hi - lo < 12){ const c = (hi + lo) / 2; lo = c - 6; hi = c + 6; }
@@ -1680,16 +1760,112 @@ function drawHeader(){
   }
   for(const m of S.meters) if(m.bar > 0) txt(m.n + '/' + m.d, tickX(barToTick(m.bar)) + 4, RULER_H + MARK_H / 2, PAL.ink3, MONO);
   for(const tp of S.tempos) if(tp.bar > 0) txt('♩=' + tp.bpm, tickX(barToTick(tp.bar)) + 36, RULER_H + MARK_H / 2, PAL.ink3, MONO);
-  S.markers.forEach(mk => { const x = tickX(barToTick(mk.bar)); g2.fillStyle = PAL.accent; g2.fillRect(x, RULER_H + 1, 2, MARK_H - 2); txt(mk.name || 'Sección', x + 6, RULER_H + MARK_H / 2, PAL.accent, '500 11px "IBM Plex Sans", sans-serif'); });
+  S.markers.forEach(mk => { const x = tickX(barToTick(mk.bar)); g2.fillStyle = PAL.accent; g2.fillRect(x, RULER_H + 1, 2, MARK_H - 2); txt(mk.name || 'Sección', x + 6, RULER_H + MARK_H / 2, PAL.accent, '500 11px "Outfit", sans-serif'); });
   for(const c of chords()){
     const a = tickX(c.t0), b = tickX(c.t1); if(b < KEYW || a > vw) continue;
     g2.fillStyle = PAL.soft; g2.fillRect(a + 1, RULER_H + MARK_H + 2, Math.max(2, b - a - 2), CHORD_H - 4);
-    if(b - a > 24){ g2.save(); g2.beginPath(); g2.rect(a, RULER_H + MARK_H, b - a, CHORD_H); g2.clip(); txt(c.name, a + 4, RULER_H + MARK_H + CHORD_H / 2 + 0.5, PAL.ink, '500 11px "IBM Plex Sans", sans-serif'); g2.restore(); }
+    if(b - a > 24){ g2.save(); g2.beginPath(); g2.rect(a, RULER_H + MARK_H, b - a, CHORD_H); g2.clip(); txt(c.name, a + 4, RULER_H + MARK_H + CHORD_H / 2 + 0.5, PAL.ink, '500 11px "Outfit", sans-serif'); g2.restore(); }
   }
   g2.restore();
   g2.fillStyle = PAL.panel; g2.fillRect(0, 0, KEYW, HDR); g2.strokeStyle = PAL.line; g2.beginPath(); g2.moveTo(KEYW + 0.5, 0); g2.lineTo(KEYW + 0.5, HDR); g2.stroke();
-  const nar = KEYW < 50, lf = '11px "IBM Plex Sans", sans-serif';
+  const nar = KEYW < 50, lf = '11px "Outfit", sans-serif';
   txt(nar ? 'Comp.' : 'Compás', 6, RULER_H / 2 + 1, PAL.ink3, lf); txt(nar ? 'Secc.' : 'Secciones', 6, RULER_H + MARK_H / 2, PAL.ink3, lf); txt(nar ? 'Acord.' : 'Acordes', 6, RULER_H + MARK_H + CHORD_H / 2, PAL.ink3, lf);
+}
+
+/* ===== Vista circular: anillos = notas de la escala; ángulo = tiempo dentro de una ventana de compases ===== */
+let CS = null;
+function circWin(){
+  if(range) return { a:range.a, b:range.b };
+  const tick = T.playing ? playingTick() : curTick, b0 = Math.floor(posInfo(tick).bar / 4) * 4;
+  return { a:barToTick(b0), b:barToTick(b0 + 4) };
+}
+function circPitches(act, win){
+  const ins = instOf(act), inWin = act.notes.filter(n => n.t < win.b && n.t + n.d > win.a);
+  if(ins.id === 'kit'){ const set = new Set(inWin.map(n => n.p)); Object.keys(DRUMS).forEach(k => set.add(+k)); return [...set].sort((a, b) => a - b); }
+  let lo = Infinity, hi = -Infinity; for(const n of inWin){ lo = Math.min(lo, n.p); hi = Math.max(hi, n.p); }
+  if(lo > hi){ const mid = Math.round((ins.lo + ins.hi) / 2); lo = mid - 6; hi = mid + 6; }
+  lo -= 2; hi += 2; if(hi - lo < 12){ const c = (hi + lo) / 2; lo = Math.round(c - 6); hi = Math.round(c + 6); }
+  lo = Math.max(PITCH_LO, lo); hi = Math.min(PITCH_HI, hi);
+  const sc = scaleSet(), out = []; for(let p = lo; p <= hi; p++) if(sc.has(p % 12)) out.push(p);
+  return out.length > 1 ? out : [lo, hi];
+}
+function circGeo(n){
+  const cx = vw / 2, cy = vh / 2 + 8, R = Math.max(70, Math.min(vw, vh - 24) / 2 - 30), rIn = Math.max(34, R * 0.27);
+  return { cx, cy, R, rIn, dr:(R - rIn) / Math.max(1, n - 1) };
+}
+function circR(p){ const { SP, g } = CS; let i = SP.indexOf(p); if(i < 0){ const k = SP.findIndex(q => q > p); i = k < 0 ? SP.length - 0.5 : Math.max(-0.5, k - 0.5); } return g.rIn + i * g.dr; }
+function circAng(t){ const { a, b } = CS.win; return (t - a) / (b - a) * Math.PI * 2 - Math.PI / 2; }
+function circTick(x, y){
+  const w = (drag && drag.win) || CS.win, g = CS.g; let an = Math.atan2(y - g.cy, x - g.cx) + Math.PI / 2; if(an < 0) an += Math.PI * 2;
+  return w.a + an / (Math.PI * 2) * (w.b - w.a);
+}
+function circArc(r, t0, t1, w){
+  const a0 = circAng(t0), a1 = circAng(t1), cap = Math.min((w / 2) / r, (a1 - a0) / 2 - 0.002);
+  g2.beginPath(); g2.arc(CS.g.cx, CS.g.cy, r, a0 + Math.max(0, cap), a1 - Math.max(0, cap)); g2.stroke();
+}
+function drawCircle(){
+  const act = activeTrack(), win = (drag && drag.win) || circWin(), SP = circPitches(act, win), g = circGeo(SP.length), root = S.key.root;
+  CS = { g, SP, win };
+  const { cx, cy, R, rIn, dr } = g, lw = clamp(dr * 0.62, 4, 12), sm = '10px "Red Hat Mono", ui-monospace, monospace';
+  g2.lineCap = 'butt';
+  SP.forEach((p, i) => { const r = rIn + i * dr; g2.strokeStyle = p % 12 === root ? PAL.bar : PAL.beat; g2.lineWidth = 1; g2.beginPath(); g2.arc(cx, cy, r, 0, Math.PI * 2); g2.stroke(); });
+  for(let b = posInfo(win.a).bar; barToTick(b) < win.b; b++){
+    const bs = barToTick(b), m = meterAt(Math.min(b, S.bars - 1)), bt = beatTicks(m);
+    for(let i = 0; i < m.n; i++){
+      const t = bs + i * bt; if(t >= win.b) break; const an = circAng(t), c = Math.cos(an), sn = Math.sin(an);
+      g2.strokeStyle = i === 0 ? PAL.bar : PAL.beat; g2.lineWidth = i === 0 ? 1.5 : 1;
+      g2.beginPath(); g2.moveTo(cx + (rIn - 8) * c, cy + (rIn - 8) * sn); g2.lineTo(cx + (R + 8) * c, cy + (R + 8) * sn); g2.stroke();
+      if(i === 0){ const al = an + 0.09; txt(String(b + 1), cx + (R + 20) * Math.cos(al), cy + (R + 20) * Math.sin(al), PAL.ink2, MONO, 'center'); }
+    }
+  }
+  SP.forEach((p, i) => { if(p % 12 === root || dr >= 13) txt(pitchName(p), cx + 5, cy - rIn - i * dr, PAL.keyInk, sm); });
+  g2.lineCap = 'round';
+  if(V.ghost){
+    g2.globalAlpha = 0.25; g2.lineWidth = Math.max(3, lw * 0.5);
+    for(const t of S.tracks){ if(t === act) continue; g2.strokeStyle = trkColor(t);
+      for(const n of t.notes){ if(n.t >= win.b || n.t + n.d <= win.a || n.p < SP[0] - 1 || n.p > SP[SP.length - 1] + 1) continue; circArc(circR(n.p), Math.max(n.t, win.a), Math.min(n.t + n.d, win.b), g2.lineWidth); } }
+    g2.globalAlpha = 1;
+  }
+  const col = trkColor(act), ins = instOf(act);
+  for(const n of act.notes){
+    if(n.t >= win.b || n.t + n.d <= win.a) continue;
+    const r = circR(n.p), t0 = Math.max(n.t, win.a), t1 = Math.min(n.t + n.d, win.b);
+    if(sel.has(n.id)){ g2.strokeStyle = PAL.ink; g2.lineWidth = lw + 5; circArc(r, t0, t1, lw + 5); }
+    g2.globalAlpha = 0.5 + 0.5 * n.v / 127; g2.strokeStyle = (n.p < ins.lo || n.p > ins.hi) ? PAL.danger : col; g2.lineWidth = lw; circArc(r, t0, t1, lw); g2.globalAlpha = 1;
+  }
+  g2.lineCap = 'butt';
+  const tick = T.playing ? playingTick() : curTick;
+  if(tick >= win.a && tick <= win.b){
+    const an = circAng(tick), ex = cx + (R + 10) * Math.cos(an), ey = cy + (R + 10) * Math.sin(an);
+    g2.strokeStyle = PAL.accent; g2.lineWidth = 2; g2.beginPath(); g2.moveTo(cx, cy); g2.lineTo(ex, ey); g2.stroke();
+    g2.fillStyle = PAL.accent; g2.beginPath(); g2.arc(ex, ey, isCoarse() ? 9 : 6, 0, Math.PI * 2); g2.fill();
+  }
+  g2.fillStyle = PAL.panel; g2.beginPath(); g2.arc(cx, cy, rIn - 10, 0, Math.PI * 2); g2.fill();
+  const c = chords().find(x => tick >= x.t0 && tick < x.t1), p = posInfo(tick);
+  txt(c ? c.name : (T.playing ? '' : '▶'), cx, cy - (c ? 6 : 0), PAL.ink, '600 15px "Outfit", sans-serif', 'center');
+  if(c) txt((p.bar + 1) + ' · ' + (p.beat + 1), cx, cy + 12, PAL.ink3, sm, 'center');
+  const a = posInfo(win.a).bar + 1, b = posInfo(Math.max(win.a, win.b - 1)).bar + 1;
+  txt(range ? 'Región: compases ' + a + '–' + b : 'Compases ' + a + '–' + b, 12, 16, PAL.ink2, '500 12px "Outfit", sans-serif');
+  txt('Anillo: altura · ángulo: tiempo', 12, 33, PAL.ink3, '11px "Outfit", sans-serif');
+  txt('Borde: mover reproducción · centro: reproducir', 12, vh - 14, PAL.ink3, '11px "Outfit", sans-serif');
+}
+function circDown(e, x, y){
+  if(!CS) return;
+  const { g, SP, win } = CS, d = Math.hypot(x - g.cx, y - g.cy), act = activeTrack();
+  if(d > g.R + Math.max(8, g.dr * 0.6)){ drag = { mode:'scrub', was:T.playing, circ:true, win }; if(T.playing) pauseTransport(); cv.setPointerCapture(e.pointerId); curTick = Math.max(0, circTick(x, y)); requestDraw(); return; }
+  if(d < g.rIn - 10){ togglePlay(); return; }
+  const k = clamp(Math.round((d - g.rIn) / g.dr), 0, SP.length - 1), p = SP[k], t = circTick(x, y);
+  const hit = act.notes.find(n => t >= n.t && t < n.t + n.d && Math.abs(circR(n.p) - d) <= g.dr * 0.55 + 2);
+  if(V.tool === 'erase'){ if(hit){ checkpoint(); act.notes = act.notes.filter(n => n !== hit); sel.delete(hit.id); touch(); } return; }
+  if(V.tool !== 'pencil'){ if(hit){ if(sel.has(hit.id)) sel.delete(hit.id); else sel.add(hit.id); auditionNote(act, hit.p, hit.v); } else sel.clear(); requestDraw(); refreshSelBar(); return; }
+  if(hit){
+    const now = performance.now();
+    if(lastTap && lastTap.id === hit.id && now - lastTap.t < 330){ lastTap = null; checkpoint(); act.notes = act.notes.filter(n => n !== hit); sel.delete(hit.id); touch(); toast('Nota borrada'); refreshSelBar(); return; }
+    lastTap = { id:hit.id, t:now }; sel.clear(); sel.add(hit.id); auditionNote(act, hit.p, hit.v); requestDraw(); refreshSelBar(); return;
+  }
+  const t0 = Math.max(0, snapTo(t, 'floor')), gs = snapTicks(), dur = gs > 1 ? gs : V.lastDur;
+  checkpoint(); const n = makeNote(t0, dur, p, 90); act.notes.push(n); growBarsFor(t0 + dur); sel.clear(); sel.add(n.id); auditionNote(act, p, 90);
+  drag = { mode:'cgrow', prim:n, win }; cv.setPointerCapture(e.pointerId); eventsDirty = true; chordDirty = true; requestDraw(); refreshSelBar();
 }
 /* ===== Piano roll: interacción con puntero, rueda y zoom ===== */
 let drag = null;
@@ -1713,7 +1889,7 @@ function setRange(a, b){
   if(a == null){ range = null; } else { const pa = posInfo(Math.min(a, b)), pb = posInfo(Math.max(a, b)); range = { a:pa.start, b:pb.start + pb.len }; }
   updateRegionUI(); requestDraw();
 }
-function ensureTrackVisible(){ const y = scroller.scrollTop; if(V.view === 'orq') return; const act = activeTrack(), ins = instOf(act); let mid = (ins.lo + ins.hi) / 2;
+function ensureTrackVisible(){ const y = scroller.scrollTop; if(V.view !== 'roll') return; const act = activeTrack(), ins = instOf(act); let mid = (ins.lo + ins.hi) / 2;
   if(act.notes.length){ const ps = act.notes.map(n => n.p).sort((a,b) => a - b); mid = ps[ps.length >> 1]; }
   scroller.scrollTop = Math.max(0, (PITCH_HI - mid) * V.rowH - noteH() / 2); }
 
@@ -1752,15 +1928,20 @@ cv.addEventListener('pointerdown', e => {
   }
   const { x, y } = localXY(e), nh = noteH(); sx = scroller.scrollLeft; sy = scroller.scrollTop;
   ensureAudioSoft();
-  if(y < HDR){
+  if(y < HDR && V.view !== 'circ'){
     if(y < RULER_H || y >= RULER_H + MARK_H){
       const t = xTick(x);
       if(y >= RULER_H + MARK_H){ const c = chords().find(c => t >= c.t0 && t < c.t1); if(c){ seekTo(c.t0); return; } }
       if(x < KEYW) return;
+      const phx = tickX(T.playing ? playingTick() : curTick);
+      if(y < RULER_H && Math.abs(x - phx) <= (isCoarse() ? 22 : 10)){
+        drag = { mode:'scrub', was:T.playing }; if(T.playing) pauseTransport(); cv.setPointerCapture(e.pointerId); curTick = Math.max(0, t); requestDraw(); return;
+      }
       drag = { mode:'ruler', x0:x, t0:t, moved:false }; cv.setPointerCapture(e.pointerId);
     }
     return;
   }
+  if(V.view === 'circ'){ circDown(e, x, y); return; }
   if(V.view === 'orq'){
     if(y >= HDR){ const i = Math.floor((y - HDR + sy) / LANE_H), t = S.tracks[i]; if(t){ selectTrack(t.id); if(x >= KEYW) seekTo(snapTo(xTick(x))); } }
     return;
@@ -1822,6 +2003,8 @@ cv.addEventListener('pointermove', e => {
   const d = drag; sx = scroller.scrollLeft; sy = scroller.scrollTop;
   if(d.mode === 'pan'){ scroller.scrollLeft = d.l - (e.clientX - d.x); scroller.scrollTop = d.t - (e.clientY - d.y); return; }
   if(d.mode === 'ruler'){ if(Math.abs(x - d.x0) > 5) d.moved = true; if(d.moved) setRange(d.t0, xTick(x)); return; }
+  if(d.mode === 'scrub'){ curTick = Math.max(0, d.circ ? circTick(x, y) : xTick(x)); if(!d.circ){ if(x > vw - 24) scroller.scrollLeft += 12; else if(x < KEYW + 24) scroller.scrollLeft = Math.max(0, scroller.scrollLeft - 12); } requestDraw(); return; }
+  if(d.mode === 'cgrow'){ const g = snapTicks() > 1 ? snapTicks() : 12, t1 = circTick(x, y, d.prim.t); const nd = Math.max(g, snapTo(t1) - d.prim.t); if(nd !== d.prim.d){ d.prim.d = nd; V.lastDur = nd; growBarsFor(d.prim.t + nd); eventsDirty = true; chordDirty = true; requestDraw(); } return; }
   if(d.mode === 'vel'){ velPaint(x, y, false); return; }
   if(d.mode === 'erase'){ const h = noteAt(x, y); if(h) eraseNote(h.n); return; }
   if(d.mode === 'box'){
@@ -1858,6 +2041,8 @@ function endDrag(e){
   if(d.lp) clearTimeout(d.lp);
   if(d.mode === 'key' && d.rel) d.rel();
   if(d.mode === 'ruler' && !d.moved){ seekTo(Math.max(0, snapTo(d.t0))); }
+  if(d.mode === 'scrub'){ curTick = Math.max(0, Math.round(curTick)); if(d.was) startTransport(); requestDraw(); }
+  if(d.mode === 'cgrow'){ touch({ panels:false }); layoutSoon(); }
   if(d.mode === 'move' || d.mode === 'resize' || d.mode === 'erase' || d.mode === 'vel') { if(d.cp) touch({ panels:false }); layoutSoon(); }
   if(d.mode === 'box') requestDraw();
   refreshHarmNow(); refreshSelBar();
@@ -1916,6 +2101,13 @@ const ICONS = {
   check:'<svg viewBox="0 0 24 24"><path d="M9.5 16.2L5.3 12l-1.4 1.4 5.6 5.6L20.1 8.4 18.7 7z"/></svg>',
   cloud:'<svg viewBox="0 0 24 24"><path d="M19.4 10.1A7 7 0 006.2 8.2 5.5 5.5 0 006.5 19h12.3a4.5 4.5 0 00.6-8.9zM10.5 16.4l-3.2-3.2 1.4-1.4 1.8 1.8 4.6-4.6 1.4 1.4z"/></svg>',
   close:'<svg viewBox="0 0 24 24"><path d="M6.4 5L12 10.6 17.6 5 19 6.4 13.4 12l5.6 5.6-1.4 1.4-5.6-5.6L6.4 19 5 17.6 10.6 12 5 6.4z"/></svg>',
+  tracks:'<svg viewBox="0 0 24 24"><path d="M3 5h12v2H3zM3 11h12v2H3zM3 17h8v2H3zM19 7h2v10.5a2.5 2.5 0 11-2-2.45z"/></svg>',
+  export:'<svg viewBox="0 0 24 24"><path d="M11 4.8L7.4 8.4 6 7l6-6 6 6-1.4 1.4L13 4.8V15h-2zM4 14h2v5h12v-5h2v7H4z"/></svg>',
+  copy:'<svg viewBox="0 0 24 24"><path d="M8 7V3h13v13h-4v-2h2V5h-9v2zM3 8h13v13H3zm2 2v9h9v-9z"/></svg>',
+  cut:'<svg viewBox="0 0 24 24"><path d="M9.6 8.2A3.5 3.5 0 105 10.3l3.3 1.9-3.3 1.9a3.5 3.5 0 104.6 2.1l2.4-1.4 7.5 4.3h3L12 12.2l10.5-6.1h-3L12 10.5zM6.5 6a1.5 1.5 0 110 3 1.5 1.5 0 010-3zm0 9a1.5 1.5 0 110 3 1.5 1.5 0 010-3z"/></svg>',
+  paste:'<svg viewBox="0 0 24 24"><path d="M9 2h6v2h4v18H5V4h4zm0 4H7v14h10V6h-2v2H9zm2-2v2h2V4z"/></svg>',
+  dup:'<svg viewBox="0 0 24 24"><path d="M3 8h11v11H3zm2 2v7h7v-7zM9 3h12v12h-5v-2h3V5h-8v1H9z"/></svg>',
+  trash:'<svg viewBox="0 0 24 24"><path d="M9 2h6v2h5v2H4V4h5zM5 8h14l-1.2 14H6.2zm2.2 2l.9 10h7.8l.9-10z"/></svg>',
   zout:'<svg viewBox="0 0 24 24"><path fill-rule="evenodd" d="M10 4a6 6 0 014.7 9.7l5 5-1.4 1.4-5-5A6 6 0 1110 4zm0 2a4 4 0 100 8 4 4 0 000-8zM7.5 9h5v2h-5z"/></svg>'
 };
 function h(tag, props, ...kids){
@@ -1945,7 +2137,7 @@ function saveSoon(edit){ persistSoon(edit !== false); }
 
 /* ===== Controles superiores y maestro ===== */
 function syncControls(){
-  $('title').value = S.title; $('bpm').value = S.tempos[0].bpm; $('meter').value = S.meters[0].n + '/' + S.meters[0].d;
+  $('title').value = S.title; $('mTitle').textContent = S.title || 'Sin título'; $('bpm').value = S.tempos[0].bpm; $('meter').value = S.meters[0].n + '/' + S.meters[0].d;
   $('keyRoot').value = S.key.root; $('keyScale').value = S.key.scale; $('snap').value = V.snap;
   $('mVol').value = S.master.vol; $('mRev').value = S.master.rev; $('mRoom').value = String(S.master.room);
   $('mVolO').textContent = Math.round(S.master.vol * 100) + '%'; $('mRevO').textContent = Math.round(S.master.rev * 100) + '%';
@@ -1980,7 +2172,27 @@ function refreshTracks(){
   });
   list.scrollTop = keep;
   const a = activeTrack();
-  if(a){ const ins = instOf(a), chip = $('mTrack'); chip.querySelector('.nm').textContent = a.name; chip.querySelector('.dot').style.background = 'var(' + SECTIONS[ins.sec].v + ')'; chip.setAttribute('aria-label', 'Pista activa: ' + a.name + '. Cambiar de pista'); }
+  if(a){ const ins = instOf(a), chip = $('mTrack'); chip.querySelector('.nm').textContent = a.name; chip.querySelector('.sub').textContent = ins.name !== a.name ? ins.name : (a.notes.length + (a.notes.length === 1 ? ' nota' : ' notas')); chip.querySelector('.dot').style.background = 'var(' + SECTIONS[ins.sec].v + ')'; chip.setAttribute('aria-label', 'Pista activa: ' + a.name + '. Cambiar de pista'); }
+  refreshStrips();
+}
+/* Tiras de pista del teléfono: nombre, color de la familia y medidor de actividad. */
+function refreshStrips(){
+  const box = $('mStrips'); if(!box) return; const keep = box.scrollLeft; box.replaceChildren();
+  S.tracks.forEach(t => {
+    const ins = instOf(t), on = t.id === activeId;
+    box.append(h('button', { class:'strip' + (t.mute ? ' muted' : ''), 'data-id':t.id, 'aria-pressed':on, title:t.name + ' · ' + ins.name, style:'--c:var(' + SECTIONS[ins.sec].v + ')', onclick:() => selectTrack(t.id) },
+      h('span', { class:'nm' }, h('i'), t.name), h('span', { class:'lv', 'aria-hidden':'true' }, h('b'))));
+  });
+  box.scrollLeft = keep;
+  const cur = box.querySelector('.strip[aria-pressed="true"]');
+  if(cur){ const l = cur.offsetLeft - box.offsetLeft, r = l + cur.offsetWidth; if(l < box.scrollLeft) box.scrollLeft = l - 16; else if(r > box.scrollLeft + box.clientWidth) box.scrollLeft = r - box.clientWidth + 16; }
+}
+let stripLvT = 0;
+function stripLevels(tick){
+  const box = $('mStrips'); if(!box || !isPhone()) return; const els = box.children;
+  S.tracks.forEach((t, i) => { const el = els[i]; if(!el) return; let v = 0;
+    if(tick != null && !t.mute) for(const n of t.notes){ if(tick >= n.t && tick < n.t + n.d){ v = Math.max(v, n.v); } }
+    el.lastChild.firstChild.style.width = Math.round(v / 127 * 100) + '%'; });
 }
 function selectTrack(id){
   if(!byId(id)) return; const changed = id !== activeId; activeId = id; if(changed) sel.clear();
@@ -2197,7 +2409,7 @@ document.addEventListener('keydown', e => {
     return;
   }
   if(k >= '1' && k <= '4'){ setTool(['pencil','select','erase','hand'][+k - 1]); return; }
-  if(k === 'v'){ $('btnView').click(); return; } if(k === 'm'){ $('btnMet').click(); return; } if(k === 'r'){ $('btnRec').click(); return; }
+  if(k === 'v'){ setView(VIEWS[(VIEWS.indexOf(V.view) + 1) % VIEWS.length]); return; } if(k === 'm'){ $('btnMet').click(); return; } if(k === 'r'){ $('btnRec').click(); return; }
   if(k === 'z'){ kbBase = Math.max(12, kbBase - 12); toast('Octava del teclado: ' + pitchName(kbBase)); buildKeys(); return; }
   if(k === 'x'){ kbBase = Math.min(96, kbBase + 12); toast('Octava del teclado: ' + pitchName(kbBase)); buildKeys(); return; }
   if(k in PIANO_KEYS && !e.repeat && !heldKeys.has(k)){ const p = kbBase + PIANO_KEYS[k]; heldKeys.set(k, p); recNoteOn(p, 100); const el = $('kbd').querySelector('[data-p="' + p + '"]'); if(el) el.classList.add('on'); }
@@ -2211,21 +2423,28 @@ document.addEventListener('keyup', e => {
 window.addEventListener('blur', () => { for(const [k, p] of heldKeys) recNoteOff(p); heldKeys.clear(); });
 
 /* ----- Hojas inferiores (teléfono) y barra de selección ----- */
+const SHEET_TAB = { tracks:'mTracks', tools:'mEdit', insp:'mSet' };
+function markSheetTabs(){ const cur = document.body.dataset.sheet; for(const k in SHEET_TAB){ const b = $(SHEET_TAB[k]); if(b) b.setAttribute('aria-pressed', cur === k); } }
 function openSheet(name){
   if(!isPhone()) return;
   if(document.body.dataset.sheet === name){ closeSheet(); return; }
-  document.body.dataset.sheet = name;
+  document.body.dataset.sheet = name; markSheetTabs();
   if(name === 'insp') refreshHarmNow();
   if(name === 'tracks') requestAnimationFrame(() => revealActiveTrack(true));
 }
-function closeSheet(){ delete document.body.dataset.sheet; }
+function closeSheet(){ delete document.body.dataset.sheet; markSheetTabs(); }
 function refreshSelBar(){
   refreshEmpty();
   const bar = $('selBar'); if(!bar || !S) return;
   const act = activeTrack(), n = act ? act.notes.filter(x => sel.has(x.id)).length : 0;
   const show = isPhone() && n > 0;
   if(bar.hidden === show){ bar.hidden = !show; layoutSoon(); }
-  if(show) $('selCount').textContent = n + (n === 1 ? ' nota' : ' notas');
+  if(show){
+    const ns = act.notes.filter(x => sel.has(x.id));
+    if(n === 1){ const q = posInfo(ns[0].t); $('selCount').textContent = pitchName(ns[0].p) + ' · c. ' + (q.bar + 1) + ' · ' + (q.beat + 1); }
+    else { const lo = Math.min(...ns.map(x => x.p)), hi = Math.max(...ns.map(x => x.p)); $('selCount').textContent = n + ' notas · ' + pitchName(lo) + '–' + pitchName(hi); }
+    const pb = bar.querySelector('[data-sel="paste"]'); if(pb) pb.disabled = !clip;
+  }
 }
 
 /* ----- Estados: vacío, guía inicial, fin de la obra y exportación ----- */
@@ -2276,13 +2495,19 @@ function applyTheme(mode, save){
   mode = mode === 'light' ? 'light' : 'dark';
   document.documentElement.setAttribute('data-theme', mode);
   document.querySelectorAll('[data-theme-set]').forEach(b => b.setAttribute('aria-pressed', b.dataset.themeSet === mode));
-  const meta = document.getElementById('metaTheme'); if(meta) meta.setAttribute('content', mode === 'dark' ? '#000000' : '#eceff4');
+  const meta = document.getElementById('metaTheme'); if(meta) meta.setAttribute('content', mode === 'dark' ? '#0A0F1E' : '#eceff4');
   if(save){ try{ localStorage.setItem(THEME_KEY, mode); }catch(e){} }
   readPalette(); requestDraw();
 }
 function storedTheme(){ try{ return localStorage.getItem(THEME_KEY) === 'light' ? 'light' : 'dark'; }catch(e){ return 'dark'; } }
 
 /* ----- Herramientas y botones ----- */
+const VIEWS = ['roll', 'orq', 'circ'];
+function setView(v){
+  if(!VIEWS.includes(v)) return; V.view = v;
+  document.querySelectorAll('[data-view]').forEach(b => b.setAttribute('aria-pressed', b.dataset.view === v));
+  setTimeout(refreshEmpty); scroller.scrollTop = 0; layout(); if(v === 'roll') ensureTrackVisible();
+}
 function setTool(t){
   V.tool = t; document.querySelectorAll('[data-tool]').forEach(b => b.setAttribute('aria-pressed', b.dataset.tool === t)); cv.classList.toggle('hand', t === 'hand'); cv.style.cursor = t === 'hand' ? 'grab' : 'default';
 }
@@ -2299,6 +2524,7 @@ function bindUI(){
   $('mUndo').onclick = undo; $('mRedo').onclick = redo;
   $('mMenu').onclick = () => openSheet('top'); $('mLoop').onclick = () => $('btnLoop').click(); $('mTrack').onclick = () => openSheet('tracks');
   $('mEdit').onclick = () => openSheet('tools'); $('mSet').onclick = () => openSheet('insp');
+  $('mTracks').onclick = () => openSheet('tracks'); $('mExport').onclick = () => $('btnExport').click();
   document.querySelectorAll('.sh-close').forEach(b => b.addEventListener('click', closeSheet)); $('sheetBg').addEventListener('click', closeSheet);
   $('btnVel').onclick = () => { V.vel = !V.vel; $('btnVel').setAttribute('aria-pressed', V.vel); layout(); };
   $('btnVel').setAttribute('aria-pressed', V.vel);
@@ -2306,6 +2532,8 @@ function bindUI(){
     const k = b.dataset.sel;
     if(k === 'oct-') transposeBy(-12); else if(k === 'oct+') transposeBy(12); else if(k === 'dn') transposeBy(-1); else if(k === 'up') transposeBy(1);
     else if(k === 'dup') dupSel(); else if(k === 'del') deleteSel(); else if(k === 'clear'){ sel.clear(); requestDraw(); }
+    else if(k === 'copy') copySel(); else if(k === 'cut'){ if(copySel(true)){ const n = clip.notes.length; deleteSel(); toast('Cortadas ' + n + (n === 1 ? ' nota' : ' notas') + ': mueve el cursor y pega'); } }
+    else if(k === 'paste') pasteAt(Math.max(0, snapTo(curTick)));
     refreshSelBar();
   }));
   MQ_PHONE.addEventListener('change', () => { closeSheet(); refreshSelBar(); layout(); });
@@ -2313,7 +2541,7 @@ function bindUI(){
   $('btnLoop').onclick = () => { T.loop = !T.loop; updateTransportUI(); if(T.playing){ pauseTransport(); startTransport(); } };
   $('btnMet').onclick = () => { T.metro = !T.metro; updateTransportUI(); }; $('btnCount').onclick = () => { T.count = !T.count; updateTransportUI(); };
   $('btnUndo').onclick = undo; $('btnRedo').onclick = redo;
-  $('title').addEventListener('input', e => { S.title = e.target.value; saveSoon(); });
+  $('title').addEventListener('input', e => { S.title = e.target.value; $('mTitle').textContent = S.title || 'Sin título'; saveSoon(); });
   $('bpm').addEventListener('change', e => { mutate(() => { S.tempos[0].bpm = clamp(Math.round(+e.target.value) || 96, 20, 300); }, { panels:true }); });
   $('meter').addEventListener('change', e => { const [n, d] = e.target.value.split('/').map(Number); mutate(() => { S.meters[0].n = n; S.meters[0].d = d; }, { panels:true }); });
   $('keyRoot').addEventListener('change', e => { mutate(() => { S.key.root = +e.target.value; }, { panels:true }); });
@@ -2329,7 +2557,7 @@ function bindUI(){
   $('btnCopy').onclick = () => copySel(); $('btnPaste').onclick = () => pasteAt(Math.max(0, snapTo(curTick))); $('btnDup').onclick = dupSel; $('btnDel').onclick = deleteSel; $('btnQuant').onclick = quantizeSel;
   $('btnTrDn').onclick = () => transposeBy(-1); $('btnTrUp').onclick = () => transposeBy(1); $('btnOctDn').onclick = () => transposeBy(-12); $('btnOctUp').onclick = () => transposeBy(12);
   $('btnCresc').onclick = () => applyHairpin(60, 120); $('btnDim').onclick = () => applyHairpin(120, 60); $('btnDynClr').onclick = clearHairpins;
-  $('btnView').onclick = () => { V.view = V.view === 'roll' ? 'orq' : 'roll'; setTimeout(refreshEmpty); $('btnView').setAttribute('aria-pressed', V.view === 'orq'); $('btnView').textContent = V.view === 'orq' ? 'Piano roll' : 'Orquesta'; scroller.scrollTop = 0; layout(); if(V.view === 'roll') ensureTrackVisible(); };
+  document.querySelectorAll('[data-view]').forEach(b => b.addEventListener('click', () => setView(b.dataset.view)));
   $('btnGhost').onclick = () => { V.ghost = !V.ghost; $('btnGhost').setAttribute('aria-pressed', V.ghost); requestDraw(); };
   $('btnZoomIn').onclick = () => setZoom(V.ppt * 1.3); $('btnZoomOut').onclick = () => setZoom(V.ppt / 1.3);
   $('btnKbd').onclick = () => { V.kbd = !V.kbd; $('kbd').hidden = !V.kbd; $('btnKbd').setAttribute('aria-pressed', V.kbd); buildKeys(); layout(); };
@@ -2360,8 +2588,9 @@ function frame(){
     if(x > vw - 30 || x < KEYW) scroller.scrollLeft = Math.max(0, tick * V.ppt - 50);
     if(!T.loop && tick >= endTick() && curSec() > tickToSec(endTick()) + 0.2){ stopAll(); showEndCard(); }
     draw();
+    if(++stripLvT % 4 === 0) stripLevels(tick);
     if(Math.floor(tick / PPQ) !== frame.lastBeat){ frame.lastBeat = Math.floor(tick / PPQ); if(!$('tabHarm').hidden) refreshHarmNow(); }
-  } else { const txt = fmtPos(curTick); if(txt !== lastPos){ $('pos').textContent = txt; $('mPos').textContent = shortPos(curTick); lastPos = txt; } }
+  } else { if(stripLvT){ stripLvT = 0; stripLevels(null); } const txt = fmtPos(curTick); if(txt !== lastPos){ $('pos').textContent = txt; $('mPos').textContent = shortPos(curTick); lastPos = txt; } }
   if(live && live.an){ if(!anBuf) anBuf = new Uint8Array(live.an.fftSize); live.an.getByteTimeDomainData(anBuf); let pk = 0; for(let i = 0; i < anBuf.length; i++){ const v = Math.abs(anBuf[i] - 128) / 128; if(v > pk) pk = v; }
     meterV = Math.max(pk, meterV * 0.9); const m = $('mMeter'); m.style.width = Math.min(100, meterV * 120) + '%'; m.style.background = meterV > 0.9 ? 'var(--danger)' : 'var(--ok)'; }
   requestAnimationFrame(frame);
